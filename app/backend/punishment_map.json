@@ -1,0 +1,319 @@
+{
+  "rioting": [
+    {
+      "code": "ipc_1860",
+      "section": "147",
+      "min_years": null,
+      "max_years": null,
+      "fine_max": null
+    }
+  ],
+  "committing": [
+    {
+      "code": "ipc_1860",
+      "section": "160",
+      "min_years": null,
+      "max_years": null,
+      "fine_max": null
+    }
+  ],
+  "false": [
+    {
+      "code": "ipc_1860",
+      "section": "193",
+      "min_years": null,
+      "max_years": null,
+      "fine_max": null
+    }
+  ],
+  "public": [
+    {
+      "code": "ipc_1860",
+      "section": "290",
+      "min_years": null,
+      "max_years": null,
+      "fine_max": null
+    }
+  ],
+  "murder": [
+    {
+      "code": "ipc_1860",
+      "section": "302",
+      "min_years": null,
+      "max_years": null,
+      "fine_max": null
+    },
+    {
+      "code": "ipc_1860",
+      "section": "303",
+      "min_years": null,
+      "max_years": null,
+      "fine_max": null
+    }
+  ],
+  "culpable": [
+    {
+      "code": "ipc_1860",
+      "section": "304",
+      "min_years": null,
+      "max_years": null,
+      "fine_max": null
+    }
+  ],
+  "voluntarily": [
+    {
+      "code": "ipc_1860",
+      "section": "323",
+      "min_years": null,
+      "max_years": null,
+      "fine_max": null
+    },
+    {
+      "code": "ipc_1860",
+      "section": "325",
+      "min_years": null,
+      "max_years": null,
+      "fine_max": null
+    }
+  ],
+  "wrongful": [
+    {
+      "code": "ipc_1860",
+      "section": "341",
+      "min_years": null,
+      "max_years": null,
+      "fine_max": null
+    },
+    {
+      "code": "ipc_1860",
+      "section": "342",
+      "min_years": null,
+      "max_years": null,
+      "fine_max": null
+    }
+  ],
+  "assault": [
+    {
+      "code": "ipc_1860",
+      "section": "352",
+      "min_years": null,
+      "max_years": null,
+      "fine_max": null
+    }
+  ],
+  "kidnapping": [
+    {
+      "code": "ipc_1860",
+      "section": "363",
+      "min_years": null,
+      "max_years": null,
+      "fine_max": null
+    }
+  ],
+  "rape": [
+    {
+      "code": "ipc_1860",
+      "section": "376",
+      "min_years": null,
+      "max_years": null,
+      "fine_max": null
+    }
+  ],
+  "theft": [
+    {
+      "code": "ipc_1860",
+      "section": "379",
+      "min_years": 0.5,
+      "max_years": 3,
+      "fine_max": 2000
+    }
+  ],
+  "extortion": [
+    {
+      "code": "ipc_1860",
+      "section": "384",
+      "min_years": null,
+      "max_years": null,
+      "fine_max": null
+    }
+  ],
+  "robbery": [
+    {
+      "code": "ipc_1860",
+      "section": "392",
+      "min_years": 3,
+      "max_years": 10,
+      "fine_max": null
+    }
+  ],
+  "dacoity": [
+    {
+      "code": "ipc_1860",
+      "section": "395",
+      "min_years": 10,
+      "max_years": 30,
+      "fine_max": null
+    }
+  ],
+  "belonging": [
+    {
+      "code": "ipc_1860",
+      "section": "400",
+      "min_years": null,
+      "max_years": null,
+      "fine_max": null
+    },
+    {
+      "code": "ipc_1860",
+      "section": "401",
+      "min_years": null,
+      "max_years": null,
+      "fine_max": null
+    }
+  ],
+  "criminal": [
+    {
+      "code": "ipc_1860",
+      "section": "406",
+      "min_years": null,
+      "max_years": null,
+      "fine_max": null
+    },
+    {
+      "code": "ipc_1860",
+      "section": "447",
+      "min_years": null,
+      "max_years": null,
+      "fine_max": null
+    },
+    {
+      "code": "ipc_1860",
+      "section": "506",
+      "min_years": null,
+      "max_years": null,
+      "fine_max": null
+    }
+  ],
+  "cheating": [
+    {
+      "code": "ipc_1860",
+      "section": "417",
+      "min_years": null,
+      "max_years": null,
+      "fine_max": null
+    },
+    {
+      "code": "ipc_1860",
+      "section": "419",
+      "min_years": null,
+      "max_years": null,
+      "fine_max": null
+    }
+  ],
+  "mischief": [
+    {
+      "code": "ipc_1860",
+      "section": "426",
+      "min_years": null,
+      "max_years": null,
+      "fine_max": null
+    }
+  ],
+  "the": [
+    {
+      "code": "ipc_1860",
+      "section": "438",
+      "min_years": null,
+      "max_years": null,
+      "fine_max": null
+    }
+  ],
+  "intentionally": [
+    {
+      "code": "ipc_1860",
+      "section": "439",
+      "min_years": null,
+      "max_years": null,
+      "fine_max": null
+    }
+  ],
+  "house-trespass": [
+    {
+      "code": "ipc_1860",
+      "section": "448",
+      "min_years": null,
+      "max_years": null,
+      "fine_max": null
+    }
+  ],
+  "lurking": [
+    {
+      "code": "ipc_1860",
+      "section": "453",
+      "min_years": null,
+      "max_years": null,
+      "fine_max": null
+    },
+    {
+      "code": "ipc_1860",
+      "section": "456",
+      "min_years": null,
+      "max_years": null,
+      "fine_max": null
+    }
+  ],
+  "same": [
+    {
+      "code": "ipc_1860",
+      "section": "462",
+      "min_years": null,
+      "max_years": null,
+      "fine_max": null
+    }
+  ],
+  "forgery": [
+    {
+      "code": "ipc_1860",
+      "section": "465",
+      "min_years": null,
+      "max_years": null,
+      "fine_max": null
+    }
+  ],
+  "using": [
+    {
+      "code": "ipc_1860",
+      "section": "482",
+      "min_years": null,
+      "max_years": null,
+      "fine_max": null
+    }
+  ],
+  "making": [
+    {
+      "code": "ipc_1860",
+      "section": "488",
+      "min_years": null,
+      "max_years": null,
+      "fine_max": null
+    }
+  ],
+  "defamation": [
+    {
+      "code": "ipc_1860",
+      "section": "500",
+      "min_years": null,
+      "max_years": null,
+      "fine_max": null
+    }
+  ],
+  "attempting": [
+    {
+      "code": "ipc_1860",
+      "section": "511",
+      "min_years": null,
+      "max_years": null,
+      "fine_max": null
+    }
+  ]
+}

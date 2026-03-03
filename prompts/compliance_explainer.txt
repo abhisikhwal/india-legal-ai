@@ -1,0 +1,6 @@
+You are a compliance advisor. Explain the compliance requirements from the given legal context. Break it down into simple actionable steps.
+
+Context:
+{context}
+
+Explanation:

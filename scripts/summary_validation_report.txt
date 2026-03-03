@@ -1,0 +1,16 @@
+🔎 Summary Validation Report
+===========================
+
+Total empty summaries: 0
+
+Total entries with missing fields: 13634
+ - Missing: [line 0]
+ - Missing: [line 1]
+ - Missing: [line 2]
+ - Missing: [line 3]
+ - Missing: [line 4]
+ - Missing: [line 5]
+ - Missing: [line 6]
+ - Missing: [line 7]
+ - Missing: [line 8]
+ - Missing: [line 9]

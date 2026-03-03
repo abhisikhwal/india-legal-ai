@@ -1,0 +1,35 @@
+# Python 3.8+ required
+# Install: pip install -r requirements.txt
+# Then run: python -m spacy download en_core_web_sm
+
+# Core dependencies
+pandas>=1.5.0
+numpy>=1.21.0
+
+# PDF processing
+fitz-pymupdf>=1.23.0
+pdfplumber>=0.9.0
+
+# NLP and embeddings
+sentence-transformers>=2.2.0
+spacy>=3.4.0
+
+# Vector databases
+chromadb>=0.4.0
+# optional: faiss-cpu>=1.7.0
+
+# Web framework
+fastapi>=0.100.0
+uvicorn[standard]>=0.22.0
+
+# Utilities
+tqdm>=4.64.0
+python-dotenv>=1.0.0
+
+# Optional: For enhanced NLP
+# spacy-transformers>=3.4.0
+# transformers>=4.20.0
+
+# Optional: For LLM integration
+# openai>=1.0.0
+# ollama>=0.1.0

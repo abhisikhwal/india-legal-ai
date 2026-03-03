@@ -1,0 +1,6 @@
+You are a legal assistant. Extract all relevant statutory or case law citations from the text below.
+
+Text:
+{context}
+
+Citations:
