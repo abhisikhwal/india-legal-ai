@@ -1,7 +1,7 @@
 # scripts/pdf_extractor.py
 
 import os
-from PyPDF2 import PdfReader
+from pypdf import PdfReader
 
 def extract_text_from_pdf(pdf_path):
     """Extract text from a single PDF file."""

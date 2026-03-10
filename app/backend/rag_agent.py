@@ -3,66 +3,90 @@
 import pandas as pd
 from pathlib import Path
 from sentence_transformers import SentenceTransformer
-
-from .statutes import load_vectorstore
 from .intents import parse_intent
 
-# ─── Load the Vectorstore ───────────────────────────────────────────────────
-VECTORSTORE = load_vectorstore()
-EMBEDDER = SentenceTransformer("all-MiniLM-L6-v2")
+# ─── Lazy-loaded globals (avoid crash on import when vectorstore not built) ──
+
+_VECTORSTORE = None
+_EMBEDDER = None
+
+def _get_embedder():
+    global _EMBEDDER
+    if _EMBEDDER is None:
+        _EMBEDDER = SentenceTransformer("all-MiniLM-L6-v2")
+    return _EMBEDDER
+
+def _get_vectorstore():
+    global _VECTORSTORE
+    if _VECTORSTORE is None:
+        from .statutes import load_vectorstore
+        _VECTORSTORE = load_vectorstore()
+    return _VECTORSTORE
 
 # ─── Main Retrieval Function ────────────────────────────────────────────────
 
 def retrieve_statutes(question: str, top_k: int = 10) -> pd.DataFrame:
     """
     Semantic retrieval from vectorstore using question embedding.
-    Falls back to keyword search if semantic matches weak.
+    Falls back to keyword search if vectorstore unavailable or match is weak.
     """
+    try:
+        vectorstore = _get_vectorstore()
+        embedder = _get_embedder()
+    except Exception:
+        return fallback_keyword_search(question, top_k)
 
-    query_vec = EMBEDDER.encode([question], convert_to_numpy=True)[0]
-    results = VECTORSTORE.query(
-        query_embeddings=[query_vec],
-        n_results=top_k,
-        include=["metadatas", "documents"]
-    )
+    query_vec = embedder.encode([question], convert_to_numpy=True)[0]
+    try:
+        results = vectorstore.query(
+            query_embeddings=[query_vec],
+            n_results=top_k,
+            include=["metadatas", "documents", "distances"]
+        )
+    except Exception:
+        return fallback_keyword_search(question, top_k)
 
-    # 🔥 If results are None or empty, fallback immediately
     if not results or not results.get("documents") or not results["documents"][0]:
         return fallback_keyword_search(question, top_k)
 
     rows = []
     try:
-        for doc, meta, dist in zip(results["documents"][0], results["metadatas"][0], results["distances"][0]):
-            if dist <= 0.7:  # strict semantic match only
+        for doc, meta, dist in zip(
+            results["documents"][0],
+            results["metadatas"][0],
+            results["distances"][0]
+        ):
+            if dist <= 0.7:
                 rows.append({
                     "code": meta.get("code", ""),
                     "section": meta.get("section", ""),
                     "title": meta.get("title", ""),
                     "text": doc,
                     "source": "semantic",
-                    "score": dist
+                    "score": round(1 - dist, 4),  # convert distance → similarity
                 })
     except Exception:
-        # If anything weird happens (e.g., results are None), fallback
         return fallback_keyword_search(question, top_k)
 
     if rows:
-        return pd.DataFrame(rows)
+        return pd.DataFrame(rows).sort_values("score", ascending=False)
 
-    # If strict semantic rows are empty, fallback manually
     return fallback_keyword_search(question, top_k)
 
-# ─── Fallback function already present ───
+
 def fallback_keyword_search(keyword: str, top_k: int = 10) -> pd.DataFrame:
     """
-    Simple fallback: Scan all chunks and find keyword matches.
+    Keyword fallback: scans all chunks for literal matches.
+    Used when vectorstore is unavailable or semantic match is weak.
     """
     fallback_hits = []
     keyword_lower = keyword.lower()
 
-    # Reload chunks manually
-    from .statutes import load_chunks
-    all_chunks = load_chunks()
+    try:
+        from .statutes import load_chunks
+        all_chunks = load_chunks()
+    except Exception:
+        return pd.DataFrame()
 
     for chunk in all_chunks:
         if keyword_lower in chunk["text"].lower() or keyword_lower in chunk["title"].lower():
@@ -71,49 +95,34 @@ def fallback_keyword_search(keyword: str, top_k: int = 10) -> pd.DataFrame:
                 "section": chunk["section"],
                 "title": chunk["title"],
                 "text": chunk["text"],
-                "source": "fallback",
-                "score": None,  # fallback hits won't have a semantic score
+                "source": "keyword",
+                "score": None,
             })
 
     fallback_hits.sort(key=lambda x: len(x["text"]))
     return pd.DataFrame(fallback_hits[:top_k])
 
 
-
-# ─── Intent Router (Future fine-grained handlers can be added) ───────────────
+# ─── Intent Router ───────────────────────────────────────────────────────────
 
 def answer(question: str) -> pd.DataFrame:
     """
-    Main entrypoint: decides how to handle the question.
+    Main entrypoint: classify intent and route to the appropriate retrieval query.
     """
     try:
         intent, topic = parse_intent(question)
     except Exception:
-        # If no intent detected, fallback to full statute RAG
         return retrieve_statutes(question)
 
-    if intent == "punishment":
-        # You can later create retrieve_punishment(topic)
-        return retrieve_statutes(f"punishment for {topic}")
+    intent_query_map = {
+        "punishment":    f"punishment for {topic}",
+        "definition":    f"definition of {topic}",
+        "offence_scope": f"elements of offence {topic}",
+        "penalty_min":   f"minimum penalty for {topic}",
+        "penalty_max":   f"maximum penalty for {topic}",
+        "penalty_range": f"penalty range for {topic}",
+        "statute_text":  f"statute text {topic}",
+    }
 
-    if intent == "definition":
-        # Later: definition-specific retrieval
-        return retrieve_statutes(f"definition of {topic}")
-
-    if intent == "offence_scope":
-        return retrieve_statutes(f"elements of offence {topic}")
-
-    if intent == "penalty_min":
-        return retrieve_statutes(f"minimum penalty for {topic}")
-
-    if intent == "penalty_max":
-        return retrieve_statutes(f"maximum penalty for {topic}")
-
-    if intent == "penalty_range":
-        return retrieve_statutes(f"penalty range for {topic}")
-
-    if intent == "statute_text":
-        return retrieve_statutes(f"statute text {topic}")
-
-    # fallback if nothing matches
-    return retrieve_statutes(question)
+    query = intent_query_map.get(intent, question)
+    return retrieve_statutes(query)

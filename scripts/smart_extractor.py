@@ -2,7 +2,7 @@ import os
 import re
 import json
 from pathlib import Path
-from PyPDF2 import PdfReader
+from pypdf import PdfReader
 from tqdm import tqdm
 
 # ─── FOLDER CONFIG ───────────────────────────────────────────────────────────

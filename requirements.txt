@@ -7,7 +7,8 @@ pandas>=1.5.0
 numpy>=1.21.0
 
 # PDF processing
-fitz-pymupdf>=1.23.0
+pymupdf>=1.23.0          # imports as `fitz`; used by statutes.py and smart_extractor
+pypdf>=3.0.0             # used by pdf_extractor.py (replaces deprecated PyPDF2)
 pdfplumber>=0.9.0
 
 # NLP and embeddings
@@ -22,6 +23,9 @@ chromadb>=0.4.0
 fastapi>=0.100.0
 uvicorn[standard]>=0.22.0
 
+# Demo UI
+streamlit>=1.30.0
+
 # Utilities
 tqdm>=4.64.0
 python-dotenv>=1.0.0
@@ -30,6 +34,6 @@ python-dotenv>=1.0.0
 # spacy-transformers>=3.4.0
 # transformers>=4.20.0
 
-# Optional: For LLM integration
-# openai>=1.0.0
+# Optional: For LLM integration (summarization + query_handler)
 # ollama>=0.1.0
+# openai>=1.0.0

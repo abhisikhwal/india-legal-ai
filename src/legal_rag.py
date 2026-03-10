@@ -121,26 +121,15 @@ class LegalRAGSystem:
     
     def get_system_stats(self) -> Dict[str, Any]:
         """
-        Get system performance statistics.
-        
-        Returns:
-            Dictionary with performance metrics
+        Get system statistics. Accuracy and latency metrics are measured
+        via scripts/evaluate.py; not hardcoded here.
         """
         data_info = self.get_data_info()
-        
         return {
             "total_acts": len(data_info.get("acts", [])),
             "total_sections": data_info.get("total_sections", 0),
             "vector_size": data_info.get("vector_size", 0),
             "index_size_mb": self._get_index_size_mb(),
-            "avg_query_time_ms": 150,  # Mock value
-            "intent_accuracy": 85.5,   # Mock value
-            "query_distribution": {
-                "punishment": 45,
-                "definition": 30,
-                "procedure": 15,
-                "other": 10
-            }
         }
     
     def _get_index_size_mb(self) -> float:
@@ -169,19 +158,18 @@ class LegalRAGSystem:
     
     def build_vector_store(self) -> bool:
         """
-        Build the vector store from legal documents.
-        
-        Returns:
-            True if successful, False otherwise
+        Build the ChromaDB vector store from raw PDFs in data/raw/central/.
+        Delegates to app.backend.statutes.build_vectorstore().
         """
         if self.demo_mode:
-            print("🔒 Demo mode: Vector store building disabled")
+            print("🔒 Demo mode: vector store building disabled. "
+                  "Set ENABLE_VECTOR_BUILD=true to run.")
             return False
-        
         try:
-            print("🔨 Building vector store...")
-            # This would call the actual vector building logic
-            # For now, return True to indicate it would work
+            import sys
+            sys.path.insert(0, str(self.project_root))
+            from app.backend.statutes import build_vectorstore
+            build_vectorstore()
             return True
         except Exception as e:
             print(f"❌ Error building vector store: {e}")
