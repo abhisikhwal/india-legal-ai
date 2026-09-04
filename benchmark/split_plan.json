@@ -1,0 +1,88 @@
+{
+  "split_method": "deterministic_group_hash",
+  "hash_function": "md5(group_id) mod 100",
+  "test_threshold": 31,
+  "n_total": 197,
+  "n_dev": 132,
+  "n_test": 65,
+  "pct_dev": 67.0,
+  "pct_test": 33.0,
+  "n_groups_total": 169,
+  "n_groups_dev": 116,
+  "n_groups_test": 53,
+  "group_overlap": 0,
+  "domain_distribution": {
+    "dev": {
+      "civil_procedural": 9,
+      "constitutional": 14,
+      "consumer": 5,
+      "corporate": 8,
+      "criminal": 60,
+      "environment": 5,
+      "family": 3,
+      "financial_regulatory": 4,
+      "information_technology": 8,
+      "intellectual_property": 3,
+      "labour": 6,
+      "other": 3,
+      "tax": 4
+    },
+    "test": {
+      "civil_procedural": 6,
+      "constitutional": 7,
+      "consumer": 1,
+      "corporate": 2,
+      "criminal": 27,
+      "environment": 2,
+      "family": 4,
+      "financial_regulatory": 5,
+      "information_technology": 1,
+      "intellectual_property": 3,
+      "labour": 6,
+      "tax": 1
+    }
+  },
+  "difficulty_distribution": {
+    "dev": {
+      "easy": 40,
+      "hard": 34,
+      "medium": 58
+    },
+    "test": {
+      "easy": 21,
+      "hard": 14,
+      "medium": 30
+    }
+  },
+  "task_type_distribution": {
+    "dev": {
+      "ambiguous": 1,
+      "colloquial": 6,
+      "cross_reference": 4,
+      "direct": 29,
+      "indirect": 16,
+      "no_answer": 9,
+      "paraphrase": 66,
+      "typo": 1
+    },
+    "test": {
+      "colloquial": 2,
+      "direct": 14,
+      "indirect": 8,
+      "no_answer": 5,
+      "paraphrase": 36
+    }
+  },
+  "answerable_distribution": {
+    "dev": {
+      "False": 9,
+      "True": 123
+    },
+    "test": {
+      "False": 5,
+      "True": 60
+    }
+  },
+  "leakage_guarantee": "No group_id appears in both dev and test. All paraphrases of the same Act+Section share a group_id and are therefore assigned to the same split.",
+  "WARNING": "DO NOT evaluate retrieval against the test split until retrieval system designs are finalised. The test set is SEALED for now."
+}

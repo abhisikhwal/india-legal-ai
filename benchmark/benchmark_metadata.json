@@ -1,0 +1,18 @@
+{
+  "benchmark_version": "v0.1-candidate",
+  "schema_version": "3C",
+  "candidate_generator_method": "scripts/build_candidates.py (Phase 3C)",
+  "candidate_generator_date": "2026-09-04T14:17:45.141304+00:00",
+  "corpus_manifest_sha256": "3694c10402d212442f7ec4ab1f247cf5d6c920735d2faffdf77ff057a580e667",
+  "candidate_count": 197,
+  "answerable_count": 183,
+  "no_answer_count": 14,
+  "provenance_valid_count": 92,
+  "provenance_incomplete_count": 91,
+  "provenance_invalid_count": 0,
+  "source_validated_count": 52,
+  "failure_categories": {
+    "CHUNK_TEXT_EMPTY": 109
+  },
+  "notes": "verification_status='source_validated' means structural provenance (act+section in vectorstore with non-empty text, source_document in manifest) has been confirmed AND lightweight semantic check passed. It does NOT constitute human verification of query-ground-truth alignment. human_verified must only be set after explicit human review via review_queue.csv. CHUNK_TEXT_EMPTY is a chunker structural issue (NOT scanned PDFs). source_text_sha256=null means no text was available; SHA256 of empty string is never stored."
+}
