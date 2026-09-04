@@ -1,6 +1,6 @@
-# Results — India Legal AI Retrieval Bake-off (Phase 5)
+# Results — India Legal AI retrieval evaluation
 
-This directory stores machine-readable retrieval experiment outputs.
+Machine-readable outputs for the Phase 5 bake-off and frozen held-out run.
 
 The held-out set is an **AI-assisted source-evidence reviewed** benchmark
 (`v0.9-source-reviewed`). It is **not** human-verified or lawyer-verified.

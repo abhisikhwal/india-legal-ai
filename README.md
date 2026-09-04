@@ -2,43 +2,61 @@
 
 **Evidence-first retrieval over Indian statutory law.**
 
-Hybrid dense + BM25 search with Reciprocal Rank Fusion to locate relevant Acts and sections — inspectable ranking diagnostics, not a chatbot.
+Hybrid dense semantic search + Okapi BM25 fused with Reciprocal Rank Fusion.
+Returns ranked Act + Section statutory evidence with inspectable ranking diagnostics.
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-placeholder-lightgrey)](#interactive-demo)
-[![Evaluation](https://img.shields.io/badge/Evaluation-v0.9%20source--reviewed-0B5FFF)](#evaluation)
-[![Architecture](https://img.shields.io/badge/Architecture-Hybrid%20RRF-1f4b7a)](#architecture)
-[![Run Locally](https://img.shields.io/badge/Run%20Locally-Streamlit-FF4B4B)](#interactive-demo)
+**Research/demo system. Not legal advice.**
 
-> **Research/demo system. Not legal advice.**
-> Curated Indian **central-law** corpus — not all Indian legislation.
+| | |
+|---|---|
+| **[Live Demo](https://legal-ai.abhinavsikhwal.com)** | Interactive Search, Compare, Evaluation, Architecture |
+| **[Evaluation](#results)** | Development comparison + frozen held-out metrics |
+| **[Architecture](#architecture)** | Hybrid RRF pipeline |
+| **[Run locally](#run-locally)** | Offline sample or full-corpus Streamlit |
 
-<!-- Screenshot / GIF: see docs/demo_capture_guide.md
-![Demo](docs/assets/demo_walkthrough.gif)
--->
-
----
-
-## What it does
-
-Ask a plain-English legal question → Hybrid RRF retrieval → ranked **Act + Section** statutory evidence → inspect **Why this result?** diagnostics (dense / BM25 / RRF ranks).
-
-The product interaction is retrieval and ranking provenance, not free-form legal advice generation.
+![India Legal AI interactive retrieval demo](docs/assets/legal-ai-demo.png)
 
 ---
 
-## Key technical highlights
+## Overview
 
-- Hybrid dense (`all-MiniLM-L6-v2`) + Okapi BM25 statutory retrieval with Reciprocal Rank Fusion (`rrf_k=40`)
-- Deterministic corpus extraction / provenance over **14,146** indexed provisions
-- Exact Act+Section benchmark scoring with a leakage-safe grouped development/test split
-- AI-assisted source-evidence reviewed held-out set (`v0.9-source-reviewed`) — **not** legal-expert validated
-- FastAPI package + Streamlit demo with inspectable ranking diagnostics and Dense vs BM25 vs Hybrid comparison
+India Legal AI is a hybrid information-retrieval system over a curated corpus of
+Indian **central-law** documents. A plain-English question is mapped to ranked
+statutory provisions (Act + Section), with Dense / BM25 / RRF provenance exposed
+in the UI.
+
+It is an Applied AI / NLP / IR engineering project, not a chatbot that invents
+citations and not a comprehensive legal research product.
 
 ---
 
-## Frozen held-out result
+## Technical highlights
 
-Configuration frozen in `results/final_retrieval_config_v0.9.json` **before** one-shot test evaluation. **No post-test tuning.**
+- Hybrid dense (`all-MiniLM-L6-v2`) + BM25 retrieval over **14,146** indexed statutory units
+- Reciprocal Rank Fusion with a frozen development-selected configuration (`rrf_k=40`)
+- Deterministic section-level extraction and corpus provenance hashes
+- Exact Act+Section benchmark scoring with a grouped split that blocks paraphrase leakage
+- AI-assisted source-evidence review of the held-out set (`v0.9-source-reviewed`)
+- Inspectable Dense vs BM25 vs Hybrid rankings in Streamlit
+- FastAPI package + public interactive demo
+
+---
+
+## Results
+
+### Development set
+
+n = **123** answerable queries (`benchmark/dev_v0.9.jsonl`)
+
+| Retriever | Hit@1 | Hit@3 | Hit@5 | MRR |
+|-----------|------:|------:|------:|----:|
+| Dense | 26.8% | 38.2% | 44.7% | 0.339 |
+| BM25 | 22.8% | 35.0% | 40.6% | 0.310 |
+| Hybrid RRF | 28.5% | 39.8% | 45.5% | 0.363 |
+
+### Frozen held-out evaluation
+
+n = **45** answerable queries (separate from development)
 
 | Metric | Value |
 |--------|------:|
@@ -47,58 +65,101 @@ Configuration frozen in `results/final_retrieval_config_v0.9.json` **before** on
 | Hit@5 | **71.1%** |
 | MRR | **0.622** |
 
-n = **45** answerable queries (50 total held-out records; 5 no-answer challenge queries excluded from abstention scoring).
-Local evaluation warm p50 ≈ **25 ms** (environment-dependent).
+- Final Hybrid RRF config frozen in `results/final_retrieval_config_v0.9.json` **before** this one-shot test
+- **No post-test tuning**
+- 50 held-out records total; 5 no-answer challenge queries were **not** scored as abstention (no calibrated abstention rule was frozen)
+- Local evaluation warm latency ≈ **25 ms** p50 / **30 ms** p95 (environment-dependent)
 
-The held-out set underwent **AI-assisted source-evidence review** against supplied statutory excerpts. It has **not** been independently validated by a legal expert.
+Development and held-out numbers are **different query sets**. Do not read
+28.5% Hit@1 (dev) and 53.3% Hit@1 (held-out) as an improvement sequence.
 
----
+The held-out set used **AI-assisted source-evidence review** against supplied
+statutory excerpts. It is **not** human-, lawyer-, or legal-expert verified.
 
-## Development-set retrieval comparison
+<details>
+<summary>Historical pre-cleanup baseline (not comparable)</summary>
 
-Development set, **n = 123** answerable queries (`benchmark/dev_v0.9.jsonl`).
-
-| Retriever | Hit@1 | Hit@3 | Hit@5 | MRR |
-|-----------|------:|------:|------:|----:|
-| Dense | 26.8% | 38.2% | 44.7% | 0.339 |
-| BM25 | 22.8% | 35.0% | 40.6% | 0.310 |
-| Hybrid RRF | 28.5% | 39.8% | 45.5% | 0.363 |
-
-DEV and held-out numbers are **different evaluation sets**. Do **not** interpret 28.5% → 53.3% as an improvement.
+A 21-query Phase 2A sanity set was measured on the old **69,357**-vector corpus
+(Hit@1 47.6% / Hit@3 52.4% / Hit@5 52.4%). Different corpus, different setup.
+See `results/retrieval_baseline.json` and `results/README.md`.
+</details>
 
 ---
 
 ## Architecture
 
+**Corpus prep**
+
 ```text
-PDF STATUTES
-     ↓
-CANONICAL SECTION EXTRACTION
-     ↓
-14,146 INDEXED PROVISIONS
-     ↓
-     ├───────────────┐
-     ↓               ↓
-DENSE RETRIEVAL     BM25
-MiniLM              Okapi lexical
-     ↓               ↓
-     └──────┬────────┘
-            ↓
-       RRF FUSION  (k = 40)
-            ↓
-RANKED ACT + SECTION EVIDENCE
+PDFs  →  canonical section extraction  →  provenance / dedup  →  14,146 indexed chunks
 ```
 
-| Component | Detail |
-|-----------|--------|
-| Dense | `all-MiniLM-L6-v2`, cosine, candidate depth 50 |
-| Lexical | Okapi BM25 (`k1=1.5`, `b=0.75`), depth 50 |
-| Fusion | Reciprocal Rank Fusion, equal weights |
+**Query path**
+
+```text
+Question
+   │
+   ├──────────────┐
+   ↓              ↓
+Dense          BM25
+MiniLM         Okapi lexical
+depth 50       k1=1.5, b=0.75, depth 50
+   │              │
+   └──────┬───────┘
+          ↓
+     RRF Fusion (k = 40, equal weights)
+          ↓
+ Ranked Act + Section
+          ↓
+ Statutory evidence (+ ranking diagnostics)
+```
+
+| Layer | Detail |
+|-------|--------|
+| Dense | `all-MiniLM-L6-v2`, cosine |
+| Lexical | Okapi BM25 |
+| Fusion | Reciprocal Rank Fusion |
 | API | FastAPI (`legal_ai.api.app`) |
 | Demo | Streamlit (`streamlit_app.py`) |
-| Evaluation | Source-grounded benchmark, exact Act+Section match |
 
-### Corpus
+---
+
+## Interactive demo
+
+**Public:** [https://legal-ai.abhinavsikhwal.com](https://legal-ai.abhinavsikhwal.com)
+
+| Tab | What you can inspect |
+|-----|----------------------|
+| **Search** | Top Act/Section + statutory excerpt |
+| **Why this result?** | Dense / BM25 / RRF ranks and scores (RRF is not a probability) |
+| **Compare Retrievers** | Side-by-side Dense vs BM25 vs Hybrid |
+| **Evaluation** | Artifact-backed DEV and held-out metrics |
+| **Architecture** | Pipeline, corpus counts, limitations |
+
+Quick path for reviewers: [docs/recruiter_walkthrough.md](docs/recruiter_walkthrough.md)
+
+Generation / LLM answers are **not** part of the public demo.
+
+---
+
+## Evaluation methodology
+
+Benchmark version: **`v0.9-source-reviewed`**
+
+- Exact Act+Section identity scoring; multi-target queries supported
+- Queries grouped so paraphrases of the same legal concept do not leak across splits
+- Development: 132 records / 123 answerable
+- Held-out: 50 records / 45 answerable / 5 no-answer challenge / 43 groups / zero group overlap with development
+- Uncertain and rejected review rows excluded from evaluable held-out metrics
+- Configuration frozen before held-out evaluation
+
+Artifacts: `benchmark/` and `results/`. Do not retune against `benchmark/test_v0.9.jsonl`.
+
+---
+
+## Corpus and provenance
+
+Curated corpus of Indian **central-law** documents (not all Indian law):
 
 | Item | Count |
 |------|------:|
@@ -110,67 +171,37 @@ RANKED ACT + SECTION EVIDENCE
 
 `corpus_content_sha256`: `8c2e18c9c9848271f952a55e891157013aef3f1481a8410e860b6a17ce88c590`
 
-Raw PDFs and local ChromaDB are **not** committed. Rebuild locally from your own document copies — see [docs/deployment.md](docs/deployment.md).
+Raw PDFs and the Chroma vectorstore are **private runtime data** (not in Git).
+Full interactive search needs a synced or rebuilt index. See [docs/deployment.md](docs/deployment.md).
 
 ---
 
-## Interactive demo
+## Interfaces
+
+### Streamlit
 
 ```bash
-pip install -e ".[demo]"
-# Full corpus: sync or build the Chroma index under data/vectorstore/central/
-set LEGAL_AI_DEMO_MODE=true          # Windows
-# export LEGAL_AI_DEMO_MODE=true     # Unix
 streamlit run streamlit_app.py
 ```
 
-**Tabs:** Search (default) · Compare Retrievers · Evaluation · Architecture
+### FastAPI (`legal-ai serve`)
 
-LLM generation is **intentionally omitted** from the public demo (evidence-first, deployable without Ollama).
+| Endpoint | Role |
+|----------|------|
+| `/ping` | Liveness |
+| `/health` | Health |
+| `/info` | Build / config summary |
+| `/intents` | Intent catalogue |
+| `/stats` | Index stats when available |
+| `/query` | Retrieval query |
 
-### VPS / public HTTPS
+Swagger: `http://localhost:8000/docs` when serving locally.
 
-Full production layout (systemd + Caddy, localhost-only Streamlit, private vectorstore): see [docs/deployment.md](docs/deployment.md) and templates under `deploy/`.
-
-### Offline sample (no corpus)
-
-```bash
-legal-ai demo
-```
-
-Uses committed fixtures only — not the full 14k interactive demo.
-
-### Live Demo URL
-
-Not live yet. Intended hostname after VPS verification:
-`https://legal-ai.abhinavsikhwal.com` — keep the badge/link as a placeholder
-until HTTPS smoke passes.
-
-Recruiter path: [docs/recruiter_walkthrough.md](docs/recruiter_walkthrough.md) · Portfolio copy: [docs/portfolio_blurb.md](docs/portfolio_blurb.md)
+Canonical package: `src/legal_ai/`. Older `app/backend/` paths are compatibility shims.
 
 ---
 
-## Evaluation methodology
-
-- Benchmark version: **`v0.9-source-reviewed`**
-- Exact Act+Section match scoring
-- Leakage-safe grouped split (zero dev/test group overlap)
-- Development: 132 records / 123 answerable
-- Held-out: 50 records / 45 answerable / 5 no-answer challenge
-- Final Hybrid RRF frozen **before** held-out evaluation
-- No calibrated abstention rule claimed for no-answer queries
-
-Artifacts under `results/` (machine-readable). Do not retune against `benchmark/test_v0.9.jsonl`.
-
-<details>
-<summary>Historical pre-cleanup baseline</summary>
-
-An older 21-query Phase 2A baseline used the pre-cleanup **69,357**-vector corpus and is **not** comparable with the current 14,146-vector / v0.9 evaluation. See `results/retrieval_baseline.json` and `results/README.md`.
-</details>
-
----
-
-## Local setup
+## Run locally
 
 ```bash
 git clone https://github.com/abhisikhwal/india-legal-ai.git
@@ -181,44 +212,70 @@ source .venv/bin/activate
 pip install -e ".[dev]"
 ```
 
-### Full-corpus demo (requires local PDFs)
+### A. Offline sample (no PDFs / vectorstore)
 
 ```bash
-# Place central-law PDFs in data/raw/central/
-python -c "from legal_ai.ingestion.indexer import build_vectorstore; build_vectorstore()"
-LEGAL_AI_DEMO_MODE=true streamlit run streamlit_app.py
+legal-ai demo
 ```
 
-### API
+Uses committed fixtures only. Not the full 14k retrieval system.
+
+### B. Full-corpus demo (requires private index)
 
 ```bash
-legal-ai serve
-# http://localhost:8000/docs  — /ping /health /info /intents /stats /query
+pip install -e ".[demo]"
+# Place or sync Chroma under data/vectorstore/central/
+# (or build from PDFs in data/raw/central/ via legal_ai.ingestion.indexer.build_vectorstore)
+set LEGAL_AI_DEMO_MODE=true          # Windows
+# export LEGAL_AI_DEMO_MODE=true     # Unix
+streamlit run streamlit_app.py
+```
+
+VPS layout and transfer notes: [docs/deployment.md](docs/deployment.md).
+
+---
+
+## Repository structure
+
+```text
+src/legal_ai/          Canonical package (retrieval, ingestion, evaluation, api, demo)
+streamlit_app.py       Public Streamlit entrypoint
+benchmark/             v0.9-source-reviewed splits and metadata
+results/               Frozen bake-off and held-out artifacts
+tests/                 Pytest suite
+deploy/                systemd / Caddy / validation templates
+docs/                  Recruiter, portfolio, deployment notes
+fixtures/              Offline sample chunks
 ```
 
 ---
 
 ## Limitations
 
-- Research/demo system — **not legal advice**
-- Curated corpus — not complete Indian legislation
+- Research/demo system; **not legal advice**
+- Curated corpus; not complete Indian legislation
 - Retrieval can return wrong or nearby sections
-- Benchmark has AI-assisted source review, **not** legal-expert validation
+- Benchmark has AI-assisted source review, not legal-expert validation
 - No calibrated abstention for unsupported questions
-- Optional generation (if enabled elsewhere) is secondary and not authoritative
-- Latency depends on runtime environment (~25 ms warm p50 quoted from local evaluation)
+- Latency depends on the runtime environment
 
 ---
 
 ## Project context
 
-Portfolio / applied IR project demonstrating hybrid retrieval engineering, reproducible evaluation, and an inspectable public demo. Not a production legal product.
+Portfolio / applied IR project: hybrid retrieval, leakage-safe evaluation, and an
+inspectable public demo. Not a production legal product.
+
+Portfolio blurb: [docs/portfolio_blurb.md](docs/portfolio_blurb.md)
 
 ---
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Document redistribution of raw statutes is a separate concern; this repo does not claim verified public-domain redistribution rights for the PDF corpus.
+Repository **source code**: MIT ([LICENSE](LICENSE)).
+
+External statutory PDFs are **not** redistributed in this repository. This project
+does not claim redistribution rights for those documents.
 
 ---
 

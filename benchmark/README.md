@@ -1,9 +1,22 @@
 # India Legal AI — Retrieval Benchmark
 
-**Phase 3A: Benchmark Infrastructure**
+**Current evaluable benchmark:** `v0.9-source-reviewed`
+
+| Split | Records | Notes |
+|-------|--------:|-------|
+| `dev_v0.9.jsonl` | 132 | 123 answerable |
+| `test_v0.9.jsonl` | 50 | 45 answerable + 5 no-answer challenge |
+| Review method | | AI-assisted source-evidence review (not human/legal-expert verified) |
+
+Exact Act+Section scoring · grouped split (zero dev/test group overlap) ·
+config frozen before held-out evaluation. See also `results/README.md`.
+
+---
+
+## Phase 3A: Benchmark Infrastructure
 
 This directory contains the retrieval benchmark framework for India Legal AI.
-The goal of this phase is to create a benchmark worth trusting **before** using it
+The goal of this phase was to create a benchmark worth trusting **before** using it
 to evaluate or tune retrieval systems.
 
 ---

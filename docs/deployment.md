@@ -2,6 +2,8 @@
 
 Research/demo system. **Not legal advice.**
 
+**Public demo (live):** https://legal-ai.abhinavsikhwal.com
+
 This document describes deploying the **full** frozen Hybrid RRF demo on a
 private Linux VPS. Raw PDFs and Chroma indexes stay **private server data** —
 never commit them to Git.
@@ -256,10 +258,11 @@ After HTTPS works:
 - [ ] No held-out benchmark execution on load
 - [ ] No LLM / Ollama required
 
-Only **after** this passes: replace Live Demo placeholders in `README.md`,
-this file, and `docs/portfolio_blurb.md` with:
+After HTTPS smoke passes, public links should use:
 
 `https://legal-ai.abhinavsikhwal.com`
+
+(Already live; keep README and portfolio docs in sync if the hostname ever changes.)
 
 ---
 

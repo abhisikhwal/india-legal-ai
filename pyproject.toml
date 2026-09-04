@@ -5,17 +5,31 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "legal-ai"
 version = "0.2.0"
-description = "Retrieval-Augmented Generation over Indian legal statutes"
+description = "Evidence-first Indian legal retrieval with dense search, BM25, RRF, and source-grounded evaluation"
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [{ name = "Abhinav Sikhwal" }]
 license = { text = "MIT" }
-keywords = ["legal", "rag", "nlp", "india", "retrieval"]
+keywords = [
+    "legal-ai",
+    "information-retrieval",
+    "bm25",
+    "sentence-transformers",
+    "fastapi",
+    "streamlit",
+    "nlp",
+    "india",
+]
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: MIT License",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
+
+[project.urls]
+Homepage = "https://legal-ai.abhinavsikhwal.com"
+Repository = "https://github.com/abhisikhwal/india-legal-ai"
+"Live Demo" = "https://legal-ai.abhinavsikhwal.com"
 
 # ─── Core dependencies (retrieval + API, no LLM required) ────────────────────
 dependencies = [

@@ -1,6 +1,6 @@
 # GitHub social preview — specification
 
-Do **not** generate an image unless requested. Recommended layout for a 1280×640 card:
+Recommended layout for a 1280×640 Open Graph / social card:
 
 **Background:** flat off-white / slate (`#F8FAFC`), thin navy accent bar on the left (`#1F4B7A`).
 
@@ -16,5 +16,10 @@ Dense + BM25 + Hybrid Retrieval
 **Footer microcopy:**
 Research/demo · Not legal advice
 
-Avoid purple AI gradients, stock court gavels, and “revolutionary” wording.
+**Optional URL line:**
+legal-ai.abhinavsikhwal.com
+
+Avoid purple AI gradients, stock court gavels, and inflated wording.
 Keep typography sans-serif, high contrast, minimal ornament.
+
+Do not generate a binary image in-repo unless deliberately authored and committed under `docs/assets/`.

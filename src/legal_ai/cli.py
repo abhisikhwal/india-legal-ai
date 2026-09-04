@@ -15,7 +15,6 @@ if the vectorstore or PDFs are absent.
 import argparse
 import json
 import sys
-from pathlib import Path
 
 
 # ─── OFFLINE SAMPLE DEMO ─────────────────────────────────────────────────────
@@ -25,9 +24,9 @@ def cmd_demo(args) -> None:
     Run an offline retrieval demo using committed tiny fixtures.
 
     ┌─────────────────────────────────────────────────────────────────────────┐
-    │  OFFLINE SAMPLE DEMO — uses committed fixture data, NOT the 69k index  │
-    │  Results are from fixtures/sample_chunks.json, not retrieved from the  │
-    │  real vectorstore.  Install and build the corpus for real retrieval.   │
+    │  OFFLINE SAMPLE DEMO — fixtures only, NOT the 14,146-chunk vectorstore │
+    │  Results are from fixtures/sample_chunks.json, not real retrieval.     │
+    │  Sync or build the Chroma index for the full Hybrid RRF demo.          │
     └─────────────────────────────────────────────────────────────────────────┘
     """
     from legal_ai.config import SAMPLE_CHUNKS_FILE
@@ -39,7 +38,7 @@ def cmd_demo(args) -> None:
         "║   OFFLINE SAMPLE DEMO  —  India Legal AI                        ║\n"
         "║   Data source: fixtures/sample_chunks.json  (committed fixture) ║\n"
         "║   NOT real retrieval from the 14,146-chunk vectorstore.          ║\n"
-        "╚══════════════════════════════════════════════════════════════════╝"
+        "╚══════════════════════════════════════════════════════════════════╝\n"
     )
     print(BANNER)
 

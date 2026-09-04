@@ -1,45 +1,27 @@
 # Demo capture guide
 
-Capture assets for GitHub/portfolio **after** the public HTTPS demo works.
-Do not fabricate screenshots or GIFs.
+Capture assets from the **live** public demo. Do not fabricate screenshots or GIFs.
 
-## Preferred: capture from the live public URL
+Live URL: https://legal-ai.abhinavsikhwal.com
 
 Target length: **10–20 seconds**.
 
-Recommended sequence:
+## Sequence
 
-1. Open **Search** on the public demo
-2. Search a legal question (e.g. `What is anticipatory bail?` or an example domain)
-3. Show the primary Act+Section result card
+1. Open Search on the live URL
+2. Search a legal question (e.g. `What is anticipatory bail?`)
+3. Show the primary Act+Section result
 4. Expand **Why this result?**
 5. Switch to **Compare Retrievers** and run the same query briefly
-6. Briefly show **Evaluation** (DEV table + held-out metrics)
+6. Briefly show **Evaluation**
 
-Tools: OS screen recorder, Kap, Peek, or browser DevTools recorder.
-Prefer muted GIF/MP4 under ~8 MB.
+Save under `docs/assets/` when ready:
 
-Save as:
-
-- `docs/assets/demo_walkthrough.gif` (or `.mp4`)
-- `docs/assets/demo_search.png` (still, ≈1280×800)
-
-## Local fallback (full corpus on your machine)
-
-```bash
-# Windows
-set LEGAL_AI_DEMO_MODE=true
-streamlit run streamlit_app.py
-
-# Linux / macOS
-export LEGAL_AI_DEMO_MODE=true
-streamlit run streamlit_app.py
-```
-
-Then follow the same six-step sequence.
+- `demo_walkthrough.gif` (or `.mp4`)
+- `demo_search.png` (still, ≈1280×800)
 
 ## Notes
 
-- Do not include personal paths, secrets, private IPs, or local Windows paths in the frame.
-- Prefer the light theme (matches `.streamlit/config.toml`).
-- Show the disclaimer: Research/demo system. Not legal advice.
+- Prefer the light theme
+- Include the disclaimer: Research/demo system. Not legal advice
+- Do not show personal paths, secrets, or private IPs in frame
