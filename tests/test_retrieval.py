@@ -206,23 +206,26 @@ class TestRetrieveStatutesRobustness:
             "metadatas":  [[ {"code": "ipc_1860", "section": "999",
                                "title": "Irrelevant", "type": "act"} ]],
             "distances":  [[0.9]],   # far above threshold 0.35
+            "ids": [["chunk999"]],
         }
         mock_emb = MagicMock()
         mock_emb.encode.return_value = [[0.0] * 384]
 
         engine._FALLBACK_CHUNKS = []
-        with patch.object(engine, "_get_vectorstore", return_value=mock_vs), \
+        # Exercise dense-only threshold behaviour (hybrid is Phase 5 default).
+        with patch.object(engine, "_USE_HYBRID", False), \
+             patch.object(engine, "_get_vectorstore", return_value=mock_vs), \
              patch.object(engine, "_get_embedder",    return_value=mock_emb):
             result = engine.retrieve_statutes("test query", top_k=5)
 
         assert isinstance(result, pd.DataFrame)
         if not result.empty and "section" in result.columns:
-            semantic_rows = result[result.get("source", pd.Series(["keyword"])) == "semantic"]
+            semantic_rows = result[result.get("source", pd.Series(["keyword"])).isin(["semantic", "dense"])]
             assert "999" not in semantic_rows["section"].values
         engine._FALLBACK_CHUNKS = None
 
     def test_results_within_threshold_included(self):
-        """Results with cosine_distance ≤ 0.35 must appear in output as semantic."""
+        """Results with cosine_distance ≤ 0.35 must appear in output as dense."""
         import legal_ai.retrieval.engine as engine
 
         mock_vs = MagicMock()
@@ -231,18 +234,20 @@ class TestRetrieveStatutesRobustness:
             "metadatas":  [[ {"code": "ipc_1860", "section": "378",
                                "title": "Theft", "type": "act"} ]],
             "distances":  [[0.15]],   # well within threshold 0.35
+            "ids": [["chunk378"]],
         }
         mock_emb = MagicMock()
         mock_emb.encode.return_value = [[0.0] * 384]
 
         engine._FALLBACK_CHUNKS = []
-        with patch.object(engine, "_get_vectorstore", return_value=mock_vs), \
+        with patch.object(engine, "_USE_HYBRID", False), \
+             patch.object(engine, "_get_vectorstore", return_value=mock_vs), \
              patch.object(engine, "_get_embedder",    return_value=mock_emb):
             result = engine.retrieve_statutes("what is theft", top_k=5)
 
         assert isinstance(result, pd.DataFrame)
         assert not result.empty
         assert result.iloc[0]["section"] == "378"
-        assert result.iloc[0]["source"] == "semantic"
+        assert result.iloc[0]["source"] in ("semantic", "dense")
         assert result.iloc[0]["score"] == pytest.approx(0.85, abs=1e-4)
         engine._FALLBACK_CHUNKS = None

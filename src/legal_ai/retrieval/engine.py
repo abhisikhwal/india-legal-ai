@@ -1,15 +1,14 @@
 """
-Canonical dense retrieval engine for India Legal AI.
+Canonical retrieval engine for India Legal AI.
 
-Single authoritative implementation; app/backend/rag_agent.py delegates here.
+Phase 5: hybrid Reciprocal Rank Fusion (dense + BM25) is the default
+production path after DEV bake-off selection. Dense-only and BM25-only
+remain available for diagnostics and experiments.
 
-Phase 2A / 2B notes:
+Phase 2A / 2B notes retained for dense path:
 - Distance metric: cosine  (hnsw:space=cosine in ChromaDB)
 - MAX_COSINE_DISTANCE = 0.35: initial uncalibrated threshold — not optimal.
-- Score formula: score = 1 - distance  (range 0..1; higher = more similar)
-- EMBEDDING NORMALISATION: normalize_embeddings not explicitly set;
-  ChromaDB computes cosine internally from raw vectors (correct for ranking).
-- fallback_keyword_search() caches parsed chunks — PDF I/O amortised to first call.
+- Score formula (dense): score = 1 - distance
 """
 
 import pandas as pd
@@ -22,6 +21,7 @@ from legal_ai.intents.classifier import parse_intent
 _VECTORSTORE     = None
 _EMBEDDER        = None
 _FALLBACK_CHUNKS = None   # cached after first fallback load
+_USE_HYBRID      = True   # Phase 5 canonical default
 
 
 def _get_embedder():
@@ -55,61 +55,72 @@ def _get_fallback_chunks() -> list:
     return _FALLBACK_CHUNKS
 
 
+def _hits_to_dataframe(hits: list[dict]) -> pd.DataFrame:
+    if not hits:
+        return pd.DataFrame(
+            columns=[
+                "code", "section", "title", "text", "source", "score",
+                "chunk_id", "dense_rank", "dense_score", "bm25_rank",
+                "bm25_score", "rrf_score", "final_rank",
+            ]
+        )
+    rows = []
+    for h in hits:
+        rows.append({
+            "code": h.get("code", ""),
+            "section": h.get("section", ""),
+            "title": h.get("title", ""),
+            "text": h.get("text", ""),
+            "source": h.get("source", ""),
+            "score": h.get("score"),
+            "chunk_id": h.get("chunk_id", ""),
+            "dense_rank": h.get("dense_rank"),
+            "dense_score": h.get("dense_score"),
+            "bm25_rank": h.get("bm25_rank"),
+            "bm25_score": h.get("bm25_score"),
+            "rrf_score": h.get("rrf_score"),
+            "final_rank": h.get("final_rank"),
+        })
+    return pd.DataFrame(rows)
+
+
 # ─── Main Retrieval Function ──────────────────────────────────────────────────
 
 def retrieve_statutes(question: str, top_k: int = DEFAULT_TOP_K) -> pd.DataFrame:
     """
-    Semantic retrieval from vectorstore using question embedding.
+    Canonical retrieval entry point.
 
-    Falls back to keyword search if vectorstore is unavailable or
-    no chunk passes the cosine-distance threshold.
-
-    Returns a DataFrame with columns:
-        code, section, title, text, source, score
-    score = cosine similarity (0..1; higher is more relevant).
+    Phase 5 default: Hybrid RRF (dense + BM25) with frozen DEV-selected
+    parameters (rrf_k=40, depths=50). Falls back to dense-only, then keyword,
+    if hybrid components are unavailable.
     """
+    if _USE_HYBRID:
+        try:
+            from legal_ai.retrieval.hybrid import retrieve_hybrid
+            hits = retrieve_hybrid(
+                question,
+                top_k=top_k,
+                rrf_k=40,
+                dense_depth=50,
+                bm25_depth=50,
+                dense_weight=1.0,
+                bm25_weight=1.0,
+                bm25_k1=1.5,
+                bm25_b=0.75,
+            )
+            if hits:
+                return _hits_to_dataframe(hits)
+        except Exception:
+            pass
+
+    # Dense-only fallback (legacy path)
     try:
-        vectorstore = _get_vectorstore()
-        embedder    = _get_embedder()
+        from legal_ai.retrieval.dense import retrieve_dense
+        hits = retrieve_dense(question, top_k=top_k, apply_threshold=True)
+        if hits:
+            return _hits_to_dataframe(hits)
     except Exception:
-        return fallback_keyword_search(question, top_k)
-
-    query_vec = embedder.encode([question], convert_to_numpy=True)[0]
-
-    try:
-        results = vectorstore.query(
-            query_embeddings=[query_vec],
-            n_results=top_k,
-            include=["metadatas", "documents", "distances"],
-        )
-    except Exception:
-        return fallback_keyword_search(question, top_k)
-
-    if not results or not results.get("documents") or not results["documents"][0]:
-        return fallback_keyword_search(question, top_k)
-
-    rows = []
-    try:
-        for doc, meta, dist in zip(
-            results["documents"][0],
-            results["metadatas"][0],
-            results["distances"][0],
-        ):
-            if dist <= MAX_COSINE_DISTANCE:
-                rows.append({
-                    "code":    meta.get("code", ""),
-                    "section": meta.get("section", ""),
-                    "title":   meta.get("title", ""),
-                    "text":    doc,
-                    "source":  "semantic",
-                    # cosine similarity: 0 (irrelevant) … 1 (identical)
-                    "score":   round(1.0 - dist, 4),
-                })
-    except Exception:
-        return fallback_keyword_search(question, top_k)
-
-    if rows:
-        return pd.DataFrame(rows).sort_values("score", ascending=False)
+        pass
 
     return fallback_keyword_search(question, top_k)
 
@@ -120,9 +131,7 @@ def fallback_keyword_search(keyword: str, top_k: int = DEFAULT_TOP_K) -> pd.Data
 
     PDF parsing is performed once on the first call; subsequent fallback
     queries search the cached parsed chunks without re-reading the source
-    documents.  Each query still performs a linear scan of all cached chunks
-    (O(n) in number of chunks ≈ 69 k), so this is NOT an O(1) operation
-    per query — only the expensive PDF I/O is amortised.
+    documents.  Not BM25 — linear substring scan only.
     """
     keyword_lower = keyword.lower()
     fallback_hits = []
@@ -142,6 +151,13 @@ def fallback_keyword_search(keyword: str, top_k: int = DEFAULT_TOP_K) -> pd.Data
                 "text":    chunk["text"],
                 "source":  "keyword",
                 "score":   None,
+                "chunk_id": chunk.get("id", ""),
+                "dense_rank": None,
+                "dense_score": None,
+                "bm25_rank": None,
+                "bm25_score": None,
+                "rrf_score": None,
+                "final_rank": None,
             })
 
     fallback_hits.sort(key=lambda x: len(x["text"]))

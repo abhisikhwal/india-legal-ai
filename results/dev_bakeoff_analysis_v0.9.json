@@ -1,0 +1,182 @@
+{
+  "benchmark_version": "v0.9-source-reviewed",
+  "benchmark_split": "dev",
+  "benchmark_path": "C:/Users/Abhinav/legal_ai/benchmark/dev_v0.9.jsonl",
+  "corpus_content_sha256": "8c2e18c9c9848271f952a55e891157013aef3f1481a8410e860b6a17ce88c590",
+  "manifest_sha256": "3694c10402d212442f7ec4ab1f247cf5d6c920735d2faffdf77ff057a580e667",
+  "embedding_model": "all-MiniLM-L6-v2",
+  "indexed_vectors": 14146,
+  "max_cosine_distance_production": 0.35,
+  "note": "Bake-off ranking uses dense top-k without production distance threshold so Hit@k reflects ranking quality. Production path may still apply MAX_COSINE_DISTANCE.",
+  "systems": {
+    "dense": {
+      "hit_at_1": 0.2683,
+      "hit_at_3": 0.3821,
+      "hit_at_5": 0.4472,
+      "mrr": 0.3393
+    },
+    "bm25": {
+      "hit_at_1": 0.2276,
+      "hit_at_3": 0.3496,
+      "hit_at_5": 0.4065,
+      "mrr": 0.3099
+    },
+    "hybrid_rrf_k60": {
+      "hit_at_1": 0.2846,
+      "hit_at_3": 0.3984,
+      "hit_at_5": 0.4472,
+      "mrr": 0.3613
+    }
+  },
+  "latency": {
+    "dense": {
+      "overall_p50": 9.088499995414168,
+      "overall_p95": 10.466199993970804,
+      "warm_p50": 9.080650001124013,
+      "warm_p95": 10.194599992246367,
+      "cold_ms": [
+        20371.84609999531
+      ]
+    },
+    "bm25": {
+      "overall_p50": 12.952700009918772,
+      "overall_p95": 18.648299999767914,
+      "warm_p50": 12.919250009872485,
+      "warm_p95": 18.27210000192281,
+      "cold_ms": [
+        1969.567799998913
+      ]
+    },
+    "hybrid_rrf_k60": {
+      "overall_p50": 24.76349999778904,
+      "overall_p95": 29.860599999665283,
+      "warm_p50": 24.673449996043928,
+      "warm_p95": 29.860599999665283,
+      "cold_ms": [
+        26.9652999995742
+      ]
+    }
+  },
+  "rrf_k_probe": [
+    {
+      "rrf_k": 40,
+      "metrics": {
+        "hit_at_1": 0.2846,
+        "hit_at_3": 0.3984,
+        "hit_at_5": 0.4553,
+        "mrr": 0.3628
+      },
+      "latency_ms": {
+        "overall_p50": 24.79250000033062,
+        "overall_p95": 30.416800000239164,
+        "warm_p50": 24.785349996818695,
+        "warm_p95": 30.416800000239164,
+        "cold_ms": [
+          26.979900008882396
+        ]
+      }
+    },
+    {
+      "rrf_k": 60,
+      "metrics": {
+        "hit_at_1": 0.2846,
+        "hit_at_3": 0.3984,
+        "hit_at_5": 0.4472,
+        "mrr": 0.3613
+      },
+      "latency_ms": {
+        "overall_p50": 25.044599999091588,
+        "overall_p95": 31.316799999331124,
+        "warm_p50": 24.974749998364132,
+        "warm_p95": 31.316799999331124,
+        "cold_ms": [
+          25.90710000367835
+        ]
+      }
+    },
+    {
+      "rrf_k": 80,
+      "metrics": {
+        "hit_at_1": 0.2846,
+        "hit_at_3": 0.3984,
+        "hit_at_5": 0.4472,
+        "mrr": 0.3611
+      },
+      "latency_ms": {
+        "overall_p50": 24.917300004744902,
+        "overall_p95": 29.891600002883933,
+        "warm_p50": 24.89305000199238,
+        "warm_p95": 29.7497999999905,
+        "cold_ms": [
+          29.891600002883933
+        ]
+      }
+    }
+  ],
+  "failure_analysis": {
+    "dense_only_hit5": [
+      "c002",
+      "c034",
+      "c035",
+      "c038",
+      "c071",
+      "c126",
+      "c150",
+      "c169"
+    ],
+    "bm25_only_hit5": [
+      "c018",
+      "c096",
+      "c192"
+    ],
+    "both_dense_bm25_miss_hybrid_hit5": [],
+    "hybrid_recovery_vs_dense": [
+      "c015",
+      "c049",
+      "c085",
+      "c088",
+      "c112",
+      "c119",
+      "c120",
+      "c170"
+    ],
+    "hybrid_regression_vs_dense": [
+      "c002",
+      "c034",
+      "c035",
+      "c038",
+      "c071",
+      "c126",
+      "c150",
+      "c169"
+    ],
+    "hybrid_recovery_vs_bm25": [
+      "c043",
+      "c059",
+      "c070",
+      "c099",
+      "c104",
+      "c105",
+      "c127",
+      "c137"
+    ],
+    "hybrid_regression_vs_bm25": [
+      "c018",
+      "c096",
+      "c192"
+    ],
+    "counts": {
+      "dense_hit5": 55,
+      "bm25_hit5": 50,
+      "hybrid_hit5": 55,
+      "dense_only": 8,
+      "bm25_only": 3,
+      "hybrid_recoveries_from_both_miss": 0,
+      "hybrid_regressed_from_dense": 8
+    }
+  },
+  "reranker": {
+    "used": false,
+    "reason": "Not used: hybrid already improves over dense/BM25 on DEV; a cross-encoder reranker would add latency/complexity without clear portfolio-justified headroom in this time-box."
+  }
+}

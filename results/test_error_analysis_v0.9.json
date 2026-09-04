@@ -1,0 +1,848 @@
+{
+  "n_answerable": 45,
+  "n_failures_at_5": 13,
+  "label_counts": {
+    "WRONG_NEARBY_SECTION": 9,
+    "OTHER": 1,
+    "RIGHT_ACT_WRONG_SECTION": 2,
+    "SEMANTIC_MISS": 1
+  },
+  "failures": [
+    {
+      "id": "c009",
+      "query": "Define criminal breach of trust",
+      "expected_targets": [
+        {
+          "act": "ipc_1860",
+          "section": "405"
+        }
+      ],
+      "rank": 6,
+      "top_results": [
+        {
+          "code": "ipc_1860",
+          "section": "406",
+          "chunk_id": "b30bd537967b098e46d1d79af8e3c61a",
+          "score": 0.04819976771196283,
+          "dense_rank": 2,
+          "bm25_rank": 1,
+          "rrf_score": 0.04819976771196283
+        },
+        {
+          "code": "ipc_1860",
+          "section": "409",
+          "chunk_id": "0c2bb0edc75017902ecb3fbbeb0e27cf",
+          "score": 0.04711751662971175,
+          "dense_rank": 1,
+          "bm25_rank": 4,
+          "rrf_score": 0.04711751662971175
+        },
+        {
+          "code": "ipc_1860",
+          "section": "407",
+          "chunk_id": "90aab5d3a53e0107e6f106e46d4d908f",
+          "score": 0.046536796536796536,
+          "dense_rank": 4,
+          "bm25_rank": 2,
+          "rrf_score": 0.046536796536796536
+        },
+        {
+          "code": "ipc_1860",
+          "section": "408",
+          "chunk_id": "2f312379338a35e423367f7343509098",
+          "score": 0.046511627906976744,
+          "dense_rank": 3,
+          "bm25_rank": 3,
+          "rrf_score": 0.046511627906976744
+        },
+        {
+          "code": "bns_2023",
+          "section": "316",
+          "chunk_id": "d3cc99d7b7c57abe6dc99ab23f8fcaf7",
+          "score": 0.043961352657004835,
+          "dense_rank": 6,
+          "bm25_rank": 5,
+          "rrf_score": 0.043961352657004835
+        }
+      ],
+      "label": "WRONG_NEARBY_SECTION",
+      "legal_domain": "criminal",
+      "task_type": "paraphrase",
+      "difficulty": "easy"
+    },
+    {
+      "id": "c036",
+      "query": "What makes cheating a criminal offence with imprisonment up to 7 years",
+      "expected_targets": [
+        {
+          "act": "ipc_1860",
+          "section": "420"
+        }
+      ],
+      "rank": null,
+      "top_results": [
+        {
+          "code": "ipc_1860",
+          "section": "419",
+          "chunk_id": "a0a46087b7746c4903355ccce5cf8fb9",
+          "score": 0.045548654244306416,
+          "dense_rank": 2,
+          "bm25_rank": 6,
+          "rrf_score": 0.045548654244306416
+        },
+        {
+          "code": "ipc_1860",
+          "section": "418",
+          "chunk_id": "8f035e30e80606f1f03ae850159f606c",
+          "score": 0.04177433247200689,
+          "dense_rank": 3,
+          "bm25_rank": 14,
+          "rrf_score": 0.04177433247200689
+        },
+        {
+          "code": "ipc_1860",
+          "section": "211",
+          "chunk_id": "c3c7938551f84605b0218104282b54bd",
+          "score": 0.038838612368024134,
+          "dense_rank": 12,
+          "bm25_rank": 11,
+          "rrf_score": 0.038838612368024134
+        },
+        {
+          "code": "ipc_1860",
+          "section": "417",
+          "chunk_id": "0a200b63c7f60ad9817bafe1a779a2e4",
+          "score": 0.03754813863928113,
+          "dense_rank": 1,
+          "bm25_rank": 36,
+          "rrf_score": 0.03754813863928113
+        },
+        {
+          "code": "ipc_1860",
+          "section": "468",
+          "chunk_id": "c90816c1e4c50bcca5b7367c112710b2",
+          "score": 0.03707482993197279,
+          "dense_rank": 20,
+          "bm25_rank": 9,
+          "rrf_score": 0.03707482993197279
+        }
+      ],
+      "label": "WRONG_NEARBY_SECTION",
+      "legal_domain": "criminal",
+      "task_type": "indirect",
+      "difficulty": "hard"
+    },
+    {
+      "id": "c051",
+      "query": "How to file an FIR for a cognizable offence",
+      "expected_targets": [
+        {
+          "act": "crpc_1973",
+          "section": "154"
+        }
+      ],
+      "rank": null,
+      "top_results": [
+        {
+          "code": "epf_act_1952",
+          "section": "14AB",
+          "chunk_id": "956c2803e3ed9bbdac669ee397a16f5e",
+          "score": 0.03869047619047619,
+          "dense_rank": 16,
+          "bm25_rank": 8,
+          "rrf_score": 0.03869047619047619
+        },
+        {
+          "code": "land_acquis_act_2013",
+          "section": "90",
+          "chunk_id": "b0ddd11cc490610547c7ed1b40cebf4d",
+          "score": 0.03721075672295185,
+          "dense_rank": 1,
+          "bm25_rank": 38,
+          "rrf_score": 0.03721075672295185
+        },
+        {
+          "code": "prohibition_benami_property_act_1988",
+          "section": "61",
+          "chunk_id": "822b1ce692015754fbb944ff0c6478d9",
+          "score": 0.037149611617696726,
+          "dense_rank": 23,
+          "bm25_rank": 7,
+          "rrf_score": 0.037149611617696726
+        },
+        {
+          "code": "bnss_2023",
+          "section": "173",
+          "chunk_id": "d8e92f0020d0dcae85911be9417d528d",
+          "score": 0.035897435897435895,
+          "dense_rank": 20,
+          "bm25_rank": 12,
+          "rrf_score": 0.035897435897435895
+        },
+        {
+          "code": "cruelty_animals_1960",
+          "section": "31",
+          "chunk_id": "d5a1152d24f10511dbc6c1a43b646a76",
+          "score": 0.03553921568627451,
+          "dense_rank": 8,
+          "bm25_rank": 28,
+          "rrf_score": 0.03553921568627451
+        }
+      ],
+      "label": "OTHER",
+      "legal_domain": "criminal",
+      "task_type": "direct",
+      "difficulty": "easy"
+    },
+    {
+      "id": "c053",
+      "query": "When can police arrest a person without a warrant?",
+      "expected_targets": [
+        {
+          "act": "crpc_1973",
+          "section": "41"
+        }
+      ],
+      "rank": null,
+      "top_results": [
+        {
+          "code": "bnss_2023",
+          "section": "57",
+          "chunk_id": "9b9099136272400a691a9cd7a12b45cb",
+          "score": 0.046031746031746035,
+          "dense_rank": 2,
+          "bm25_rank": 5,
+          "rrf_score": 0.046031746031746035
+        },
+        {
+          "code": "motor_vehicles_1988",
+          "section": "202",
+          "chunk_id": "2b40cf5fde33e0d08742fa41d6ad833c",
+          "score": 0.0459830866807611,
+          "dense_rank": 4,
+          "bm25_rank": 3,
+          "rrf_score": 0.0459830866807611
+        },
+        {
+          "code": "crpc_1973",
+          "section": "80",
+          "chunk_id": "e30a08464c4ac9e64ead73603d8748b1",
+          "score": 0.04494949494949495,
+          "dense_rank": 5,
+          "bm25_rank": 4,
+          "rrf_score": 0.04494949494949495
+        },
+        {
+          "code": "crpc_1973",
+          "section": "55",
+          "chunk_id": "bb6ff1c8738bf34cd2faa4576a693d18",
+          "score": 0.04479840716774515,
+          "dense_rank": 9,
+          "bm25_rank": 1,
+          "rrf_score": 0.04479840716774515
+        },
+        {
+          "code": "bnss_2023",
+          "section": "55",
+          "chunk_id": "179a5cf1cb659dbfa4584bd733d9ff31",
+          "score": 0.042328042328042326,
+          "dense_rank": 14,
+          "bm25_rank": 2,
+          "rrf_score": 0.042328042328042326
+        }
+      ],
+      "label": "RIGHT_ACT_WRONG_SECTION",
+      "legal_domain": "criminal",
+      "task_type": "paraphrase",
+      "difficulty": "medium"
+    },
+    {
+      "id": "c055",
+      "query": "What is anticipatory bail?",
+      "expected_targets": [
+        {
+          "act": "crpc_1973",
+          "section": "438"
+        }
+      ],
+      "rank": null,
+      "top_results": [
+        {
+          "code": "crpc_1973",
+          "section": "38",
+          "chunk_id": "27200826e4da916584286a6d29332888",
+          "score": 0.04819976771196283,
+          "dense_rank": 2,
+          "bm25_rank": 1,
+          "rrf_score": 0.04819976771196283
+        },
+        {
+          "code": "crpc_1973",
+          "section": "436",
+          "chunk_id": "61dd755c3d4860860ce37969688e971f",
+          "score": 0.04304029304029304,
+          "dense_rank": 12,
+          "bm25_rank": 2,
+          "rrf_score": 0.04304029304029304
+        },
+        {
+          "code": "marine_piracy_2022",
+          "section": "12",
+          "chunk_id": "0c318bf560dfe767f68b8ce943dedcee",
+          "score": 0.04044117647058823,
+          "dense_rank": 11,
+          "bm25_rank": 8,
+          "rrf_score": 0.04044117647058823
+        },
+        {
+          "code": "wildlife_protection_1972",
+          "section": "51A",
+          "chunk_id": "5681bb518136e0d7f8a5b43fd2ff2aac",
+          "score": 0.03977485928705441,
+          "dense_rank": 1,
+          "bm25_rank": 25,
+          "rrf_score": 0.03977485928705441
+        },
+        {
+          "code": "juvenile_justice_2015",
+          "section": "12",
+          "chunk_id": "cb8fcc8138d9e5b8f144e16eba7cd3fd",
+          "score": 0.03963893249607535,
+          "dense_rank": 9,
+          "bm25_rank": 12,
+          "rrf_score": 0.03963893249607535
+        }
+      ],
+      "label": "WRONG_NEARBY_SECTION",
+      "legal_domain": "criminal",
+      "task_type": "paraphrase",
+      "difficulty": "easy"
+    },
+    {
+      "id": "c107",
+      "query": "Grounds for winding up a company in India",
+      "expected_targets": [
+        {
+          "act": "companies_act_2013",
+          "section": "271"
+        }
+      ],
+      "rank": null,
+      "top_results": [
+        {
+          "code": "companies_act_2013",
+          "section": "269",
+          "chunk_id": "072be6e99d16f32a92c220e81995f30a",
+          "score": 0.046511627906976744,
+          "dense_rank": 3,
+          "bm25_rank": 3,
+          "rrf_score": 0.046511627906976744
+        },
+        {
+          "code": "companies_act_2013",
+          "section": "279",
+          "chunk_id": "d4f3ea610ffd830985eeac7cdc4f90a1",
+          "score": 0.043498817966903074,
+          "dense_rank": 7,
+          "bm25_rank": 5,
+          "rrf_score": 0.043498817966903074
+        },
+        {
+          "code": "companies_act_2013",
+          "section": "278",
+          "chunk_id": "cd2111bfc786015ed274db2668e66231",
+          "score": 0.03867595818815331,
+          "dense_rank": 30,
+          "bm25_rank": 1,
+          "rrf_score": 0.03867595818815331
+        },
+        {
+          "code": "companies_act_2013",
+          "section": "375",
+          "chunk_id": "75cbc6666da57ca56dcc00c678ba8411",
+          "score": 0.03811188811188811,
+          "dense_rank": 4,
+          "bm25_rank": 25,
+          "rrf_score": 0.03811188811188811
+        },
+        {
+          "code": "companies_act_2013",
+          "section": "226",
+          "chunk_id": "0abb766e2c16d2add2057c5d481c9be6",
+          "score": 0.03681177976952625,
+          "dense_rank": 31,
+          "bm25_rank": 4,
+          "rrf_score": 0.03681177976952625
+        }
+      ],
+      "label": "WRONG_NEARBY_SECTION",
+      "legal_domain": "corporate",
+      "task_type": "paraphrase",
+      "difficulty": "medium"
+    },
+    {
+      "id": "c110",
+      "query": "Powers of the Competition Commission to investigate anti-competitive agreements",
+      "expected_targets": [
+        {
+          "act": "competition_act_2002",
+          "section": "19"
+        }
+      ],
+      "rank": 6,
+      "top_results": [
+        {
+          "code": "competition_act_2002",
+          "section": "49",
+          "chunk_id": "0c1abfd37e0ef7701338481241ebc5c5",
+          "score": 0.0476460578559274,
+          "dense_rank": 1,
+          "bm25_rank": 3,
+          "rrf_score": 0.0476460578559274
+        },
+        {
+          "code": "competition_act_2002",
+          "section": "6A",
+          "chunk_id": "093c8f8fb022519d693b1ac1842d7716",
+          "score": 0.044217687074829926,
+          "dense_rank": 2,
+          "bm25_rank": 9,
+          "rrf_score": 0.044217687074829926
+        },
+        {
+          "code": "competition_act_2002",
+          "section": "37",
+          "chunk_id": "50369b95072d07be9580838d2616e10a",
+          "score": 0.043961352657004835,
+          "dense_rank": 5,
+          "bm25_rank": 6,
+          "rrf_score": 0.043961352657004835
+        },
+        {
+          "code": "competition_act_2002",
+          "section": "23",
+          "chunk_id": "95876c274874e2949acc90917f1b2b10",
+          "score": 0.043055555555555555,
+          "dense_rank": 8,
+          "bm25_rank": 5,
+          "rrf_score": 0.043055555555555555
+        },
+        {
+          "code": "competition_act_2002",
+          "section": "3",
+          "chunk_id": "5902edf9623f1fcb82ca2caa397deca6",
+          "score": 0.04195804195804196,
+          "dense_rank": 4,
+          "bm25_rank": 12,
+          "rrf_score": 0.04195804195804196
+        }
+      ],
+      "label": "WRONG_NEARBY_SECTION",
+      "legal_domain": "corporate",
+      "task_type": "paraphrase",
+      "difficulty": "hard"
+    },
+    {
+      "id": "c114",
+      "query": "What is the rule about burden of proof in Indian law?",
+      "expected_targets": [
+        {
+          "act": "evidence_act_1860",
+          "section": "101"
+        },
+        {
+          "act": "evidence_act_1860",
+          "section": "102"
+        }
+      ],
+      "rank": 7,
+      "top_results": [
+        {
+          "code": "bsa_2023",
+          "section": "106",
+          "chunk_id": "a815ca26f17621b4ad27f915ecfb8c73",
+          "score": 0.04819976771196283,
+          "dense_rank": 2,
+          "bm25_rank": 1,
+          "rrf_score": 0.04819976771196283
+        },
+        {
+          "code": "evidence_act_1860",
+          "section": "105",
+          "chunk_id": "e25ba1ed33e315fbcd458931fa9522c2",
+          "score": 0.0476460578559274,
+          "dense_rank": 1,
+          "bm25_rank": 3,
+          "rrf_score": 0.0476460578559274
+        },
+        {
+          "code": "evidence_act_1860",
+          "section": "103",
+          "chunk_id": "be5177b47011c63d901d7971cf6fad22",
+          "score": 0.04706533776301218,
+          "dense_rank": 3,
+          "bm25_rank": 2,
+          "rrf_score": 0.04706533776301218
+        },
+        {
+          "code": "foreigner_act_1946",
+          "section": "9",
+          "chunk_id": "40ffdbae0c554e1a6539bbb9ac704b8d",
+          "score": 0.04134697357203751,
+          "dense_rank": 11,
+          "bm25_rank": 6,
+          "rrf_score": 0.04134697357203751
+        },
+        {
+          "code": "essential_commo_1955",
+          "section": "14",
+          "chunk_id": "5c4e557acbb7cb7c92126b5656c15a5a",
+          "score": 0.040584415584415584,
+          "dense_rank": 4,
+          "bm25_rank": 16,
+          "rrf_score": 0.040584415584415584
+        }
+      ],
+      "label": "WRONG_NEARBY_SECTION",
+      "legal_domain": "civil_procedural",
+      "task_type": "paraphrase",
+      "difficulty": "medium"
+    },
+    {
+      "id": "c134",
+      "query": "What is the jurisdiction of the National Green Tribunal?",
+      "expected_targets": [
+        {
+          "act": "ngt_act_2010",
+          "section": "14"
+        }
+      ],
+      "rank": null,
+      "top_results": [
+        {
+          "code": "bio_diversity_act_2002",
+          "section": "52A",
+          "chunk_id": "909ca6ffd2c35a04fc4e8bcfee7aa0d2",
+          "score": 0.04711751662971175,
+          "dense_rank": 1,
+          "bm25_rank": 4,
+          "rrf_score": 0.04711751662971175
+        },
+        {
+          "code": "ngt_act_2010",
+          "section": "16",
+          "chunk_id": "99ce666c575360acaad0b15dcb48bdd9",
+          "score": 0.04711751662971175,
+          "dense_rank": 4,
+          "bm25_rank": 1,
+          "rrf_score": 0.04711751662971175
+        },
+        {
+          "code": "bio_diversity_act_2002",
+          "section": "52",
+          "chunk_id": "bcf31214c275bdf2f49dfcf525885117",
+          "score": 0.0454780361757106,
+          "dense_rank": 5,
+          "bm25_rank": 3,
+          "rrf_score": 0.0454780361757106
+        },
+        {
+          "code": "ngt_act_2010",
+          "section": "3",
+          "chunk_id": "f6744ea876cf7602ab6fbdbe91c6a0df",
+          "score": 0.0454780361757106,
+          "dense_rank": 3,
+          "bm25_rank": 5,
+          "rrf_score": 0.0454780361757106
+        },
+        {
+          "code": "ngt_act_2010",
+          "section": "2",
+          "chunk_id": "f0d40ad5da7958b3a87abb84fd257853",
+          "score": 0.04464285714285714,
+          "dense_rank": 8,
+          "bm25_rank": 2,
+          "rrf_score": 0.04464285714285714
+        }
+      ],
+      "label": "WRONG_NEARBY_SECTION",
+      "legal_domain": "environment",
+      "task_type": "paraphrase",
+      "difficulty": "medium"
+    },
+    {
+      "id": "c141",
+      "query": "What constitutes trademark infringement under Indian law?",
+      "expected_targets": [
+        {
+          "act": "the_trade_marks_act,_1999",
+          "section": "29"
+        }
+      ],
+      "rank": null,
+      "top_results": [
+        {
+          "code": "patents_act_1970",
+          "section": "107",
+          "chunk_id": "3c859363a528a4c50efb0bb265db3960",
+          "score": 0.044444444444444446,
+          "dense_rank": 5,
+          "bm25_rank": 5,
+          "rrf_score": 0.044444444444444446
+        },
+        {
+          "code": "copyright_act_1957",
+          "section": "51",
+          "chunk_id": "5276d4fc6f94c743a7c626f8d0ab6e36",
+          "score": 0.04290876242095754,
+          "dense_rank": 1,
+          "bm25_rank": 14,
+          "rrf_score": 0.04290876242095754
+        },
+        {
+          "code": "patents_act_1970",
+          "section": "107A",
+          "chunk_id": "f99148bec8a0f97a835b1114949c9713",
+          "score": 0.03393730227207363,
+          "dense_rank": 17,
+          "bm25_rank": 21,
+          "rrf_score": 0.03393730227207363
+        },
+        {
+          "code": "copyright_act_1957",
+          "section": "52",
+          "chunk_id": "37d8627a38d10c5200cb73bc95562833",
+          "score": 0.0339080459770115,
+          "dense_rank": 20,
+          "bm25_rank": 18,
+          "rrf_score": 0.0339080459770115
+        },
+        {
+          "code": "patents_act_1970",
+          "section": "64",
+          "chunk_id": "817690529230e0b2db47e730a71bfada",
+          "score": 0.032744282744282746,
+          "dense_rank": 34,
+          "bm25_rank": 12,
+          "rrf_score": 0.032744282744282746
+        }
+      ],
+      "label": "SEMANTIC_MISS",
+      "legal_domain": "intellectual_property",
+      "task_type": "paraphrase",
+      "difficulty": "medium"
+    },
+    {
+      "id": "c154",
+      "query": "What constitutes a dishonoured cheque offence under the Negotiable Instruments Act?",
+      "expected_targets": [
+        {
+          "act": "negotiable_instruments_act,_1881",
+          "section": "138"
+        }
+      ],
+      "rank": null,
+      "top_results": [
+        {
+          "code": "negotiable_instruments_act,_1881",
+          "section": "140",
+          "chunk_id": "c48331a5ed8a495902bb4a9ae71a8ff5",
+          "score": 0.04499494438827098,
+          "dense_rank": 6,
+          "bm25_rank": 3,
+          "rrf_score": 0.04499494438827098
+        },
+        {
+          "code": "negotiable_instruments_act,_1881",
+          "section": "92",
+          "chunk_id": "037285074fa54411e190836b5fdbc43e",
+          "score": 0.04439024390243902,
+          "dense_rank": 1,
+          "bm25_rank": 10,
+          "rrf_score": 0.04439024390243902
+        },
+        {
+          "code": "negotiable_instruments_act,_1881",
+          "section": "135",
+          "chunk_id": "da443dd09c097fa8503642164d135da6",
+          "score": 0.04133939644481191,
+          "dense_rank": 19,
+          "bm25_rank": 1,
+          "rrf_score": 0.04133939644481191
+        },
+        {
+          "code": "negotiable_instruments_act,_1881",
+          "section": "93",
+          "chunk_id": "d68b45b35178070bd4fa16a4165daf39",
+          "score": 0.038838612368024134,
+          "dense_rank": 11,
+          "bm25_rank": 12,
+          "rrf_score": 0.038838612368024134
+        },
+        {
+          "code": "negotiable_instruments_act,_1881",
+          "section": "4",
+          "chunk_id": "3ac6ae1800af7cfea8620ae3828e9db2",
+          "score": 0.03864042933810376,
+          "dense_rank": 3,
+          "bm25_rank": 25,
+          "rrf_score": 0.03864042933810376
+        }
+      ],
+      "label": "WRONG_NEARBY_SECTION",
+      "legal_domain": "financial_regulatory",
+      "task_type": "direct",
+      "difficulty": "medium"
+    },
+    {
+      "id": "c163",
+      "query": "Which provision addresses concealment of income under the Income Tax Act?",
+      "expected_targets": [
+        {
+          "act": "income_tax_act_1961",
+          "section": "271"
+        }
+      ],
+      "rank": null,
+      "top_results": [
+        {
+          "code": "advocate_welfare_2001",
+          "section": "23",
+          "chunk_id": "bb36d3ca9a20325a6b3bff632cf55187",
+          "score": 0.04267744833782569,
+          "dense_rank": 2,
+          "bm25_rank": 13,
+          "rrf_score": 0.04267744833782569
+        },
+        {
+          "code": "income_tax_act_1961",
+          "section": "115M",
+          "chunk_id": "6fa268dd2b14166c1a743e05f22965a8",
+          "score": 0.04096989966555184,
+          "dense_rank": 12,
+          "bm25_rank": 6,
+          "rrf_score": 0.04096989966555184
+        },
+        {
+          "code": "income_tax_act_1961",
+          "section": "109",
+          "chunk_id": "394ce2f30530cb2752d23b394b6a5ece",
+          "score": 0.04044117647058823,
+          "dense_rank": 11,
+          "bm25_rank": 8,
+          "rrf_score": 0.04044117647058823
+        },
+        {
+          "code": "airport_act_1994",
+          "section": "35",
+          "chunk_id": "1f4e4446da101f93b8baa6bb5d6ada3f",
+          "score": 0.0393939393939394,
+          "dense_rank": 4,
+          "bm25_rank": 20,
+          "rrf_score": 0.0393939393939394
+        },
+        {
+          "code": "income_tax_act_1961",
+          "section": "191",
+          "chunk_id": "a15ec1ff41584039a3dd5c81ce4729e4",
+          "score": 0.03888299752562743,
+          "dense_rank": 29,
+          "bm25_rank": 1,
+          "rrf_score": 0.03888299752562743
+        }
+      ],
+      "label": "RIGHT_ACT_WRONG_SECTION",
+      "legal_domain": "tax",
+      "task_type": "paraphrase",
+      "difficulty": "medium"
+    },
+    {
+      "id": "c168",
+      "query": "Grounds for divorce under Hindu Marriage Act",
+      "expected_targets": [
+        {
+          "act": "hindu_marriage_act_1955",
+          "section": "13"
+        }
+      ],
+      "rank": 6,
+      "top_results": [
+        {
+          "code": "hindu_marriage_act_1955",
+          "section": "9",
+          "chunk_id": "1fda2c6eb4ac8477a86f8f40dbaa8559",
+          "score": 0.04706533776301218,
+          "dense_rank": 3,
+          "bm25_rank": 2,
+          "rrf_score": 0.04706533776301218
+        },
+        {
+          "code": "hindu_marriage_act_1955",
+          "section": "30",
+          "chunk_id": "6ce5ceebdb9ac59c4ba700aee830131f",
+          "score": 0.04380952380952381,
+          "dense_rank": 2,
+          "bm25_rank": 10,
+          "rrf_score": 0.04380952380952381
+        },
+        {
+          "code": "hindu_marriage_act_1955",
+          "section": "10",
+          "chunk_id": "068a2ceddc694c69b95db7a7b542cdb3",
+          "score": 0.04362101313320826,
+          "dense_rank": 12,
+          "bm25_rank": 1,
+          "rrf_score": 0.04362101313320826
+        },
+        {
+          "code": "hindu_marriage_act_1955",
+          "section": "8",
+          "chunk_id": "429767122c3c1e0f2a195d753c38f757",
+          "score": 0.043498817966903074,
+          "dense_rank": 5,
+          "bm25_rank": 7,
+          "rrf_score": 0.043498817966903074
+        },
+        {
+          "code": "hindu_marriage_act_1955",
+          "section": "5",
+          "chunk_id": "1100752e9162b64cb733598ac092184e",
+          "score": 0.043258168430740915,
+          "dense_rank": 1,
+          "bm25_rank": 13,
+          "rrf_score": 0.043258168430740915
+        }
+      ],
+      "label": "WRONG_NEARBY_SECTION",
+      "legal_domain": "family",
+      "task_type": "paraphrase",
+      "difficulty": "medium"
+    }
+  ],
+  "no_answer_handling": {
+    "n_no_answer": 5,
+    "ids": [
+      "c182",
+      "c183",
+      "c184",
+      "c189",
+      "c190"
+    ],
+    "scoring": "Not scored as abstention accuracy. No abstention rule was frozen before the test run. Reported as challenge subset only."
+  },
+  "metrics_answerable": {
+    "hit_at_1": 0.5333,
+    "hit_at_3": 0.7111,
+    "hit_at_5": 0.7111,
+    "mrr": 0.6217
+  },
+  "latency_ms": {
+    "overall_p50": 24.93069999036379,
+    "overall_p95": 32.43700000166427,
+    "warm_p50": 24.856149990228005,
+    "warm_p95": 30.297799996333197,
+    "cold_ms": [
+      32590.852299996186
+    ]
+  }
+}

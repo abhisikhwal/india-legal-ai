@@ -1,0 +1,30 @@
+{
+  "benchmark_version": "v0.9-source-reviewed",
+  "corpus_content_sha256": "8c2e18c9c9848271f952a55e891157013aef3f1481a8410e860b6a17ce88c590",
+  "selected_architecture": "hybrid_rrf",
+  "embedding_model": "all-MiniLM-L6-v2",
+  "parameters": {
+    "top_k": 10,
+    "rrf_k": 40,
+    "dense_depth": 50,
+    "bm25_depth": 50,
+    "dense_weight": 1.0,
+    "bm25_weight": 1.0,
+    "bm25_k1": 1.5,
+    "bm25_b": 0.75,
+    "apply_threshold_in_fusion_candidates": false,
+    "production_max_cosine_distance": 0.35
+  },
+  "reranker": {
+    "used": false,
+    "reason": "Not used. Hybrid RRF already improves Hit@1 and MRR over dense and BM25 on DEV with modest latency; a cross-encoder would add complexity without clear time-boxed headroom."
+  },
+  "selection_rationale": "On benchmark/dev_v0.9.jsonl (123 answerable queries), Hybrid RRF beat Dense and BM25 on Hit@1 and MRR. A tiny DEV-only probe of rrf_k in {40,60,80} selected k=40 (Hit@5 0.455, MRR 0.363) over k=60/80 (Hit@5 0.447, MRR 0.361). No further tuning after this freeze.",
+  "development_metrics": {
+    "dense": {"hit_at_1": 0.2683, "hit_at_3": 0.3821, "hit_at_5": 0.4472, "mrr": 0.3391},
+    "bm25": {"hit_at_1": 0.2276, "hit_at_3": 0.3496, "hit_at_5": 0.4065, "mrr": 0.3099},
+    "hybrid_rrf_k40": {"hit_at_1": 0.2846, "hit_at_3": 0.3984, "hit_at_5": 0.4553, "mrr": 0.3628}
+  },
+  "frozen": true,
+  "note": "Architecture frozen before any held-out test evaluation. Do not retune against test_v0.9.jsonl."
+}
