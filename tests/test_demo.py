@@ -74,9 +74,9 @@ class TestExcerptAndFormat:
         row = format_hit_row(
             {
                 "code": "ipc_1860",
-                "section": "438",
-                "title": "Direction for grant of bail",
-                "text": "When any person has reason to believe…",
+                "section": "304B",
+                "title": "Dowry death",
+                "text": "Where the death of a woman is caused…",
                 "rrf_score": 0.03,
                 "dense_rank": 2,
                 "dense_score": 0.71,
@@ -88,12 +88,50 @@ class TestExcerptAndFormat:
             rank=1,
         )
         assert row["rank"] == 1
-        assert row["section"] == "438"
-        assert "ipc" in row["act_name"].lower() or "Penal" in row["act_name"] or row["act_name"]
+        assert row["section"] == "304B"
+        assert row["act_name"] == "Indian Penal Code, 1860"
         assert row["rrf_score"] == 0.03
 
     def test_same_key(self):
         assert same_act_section_key({"code": "a", "section": "1"}) == "a|1"
+
+
+class TestActDisplayNames:
+    def test_ipc_not_body_fragment(self):
+        from legal_ai.demo.helpers import human_act_name
+
+        assert human_act_name("ipc_1860") == "Indian Penal Code, 1860"
+        assert "shall be" not in human_act_name("ipc_1860").lower()
+        assert "the code" not in human_act_name("ipc_1860").lower()
+
+    def test_example_domain_codes(self):
+        from legal_ai.demo.helpers import human_act_name
+
+        assert human_act_name("crpc_1973") == "Code of Criminal Procedure, 1973"
+        assert human_act_name("constitution") == "Constitution of India"
+        assert human_act_name("it_act_2000") == "Information Technology Act, 2000"
+        assert human_act_name("competition_act_2002") == "Competition Act, 2002"
+        assert human_act_name("bsa_2023") == "Bharatiya Sakshya Adhiniyam, 2023"
+        assert human_act_name("evidence_act_1860") == "Indian Evidence Act, 1872"
+
+    def test_rejects_manifest_body_text(self):
+        from legal_ai.demo.helpers import _looks_like_act_title
+
+        assert _looks_like_act_title("the Code.--This Act shall be") is False
+        assert _looks_like_act_title("the text indicate the Constitution Amendment Acts by") is False
+        assert _looks_like_act_title("THE INFORMATION TECHNOLOGY ACT, 2000") is True
+
+    def test_unknown_code_falls_back_to_stem(self):
+        from legal_ai.demo.helpers import human_act_name
+
+        label = human_act_name("totally_unknown_act_1999")
+        assert "1999" in label
+        assert "shall be" not in label.lower()
+
+    def test_source_document_pdf_suffix(self):
+        from legal_ai.demo.helpers import human_act_name
+
+        assert human_act_name("", source_document="ipc_1860.pdf") == "Indian Penal Code, 1860"
 
 
 class TestFrozenConfig:
