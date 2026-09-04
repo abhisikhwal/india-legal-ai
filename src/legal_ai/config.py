@@ -12,6 +12,7 @@ Environment variables (all optional — defaults shown):
     LEGAL_AI_MAX_COSINE_DISTANCE 0.35
     LEGAL_AI_DEFAULT_TOP_K       10
     LEGAL_AI_GENERATION_ENABLED  false
+    LEGAL_AI_DEMO_MODE           false
     LEGAL_AI_OLLAMA_MODEL        mistral
     OLLAMA_HOST                  http://localhost:11434
 """
@@ -51,6 +52,13 @@ GENERATION_ENABLED: bool = (
 )
 OLLAMA_MODEL: str = os.getenv("LEGAL_AI_OLLAMA_MODEL", "mistral")
 OLLAMA_HOST: str = os.getenv("OLLAMA_HOST", "http://localhost:11434")
+
+# ─── Public demo mode ─────────────────────────────────────────────────────────
+# When true: evidence-first UI expectations; generation stays off by default;
+# frozen Hybrid RRF is the only public retrieval path.
+DEMO_MODE: bool = os.getenv("LEGAL_AI_DEMO_MODE", "false").lower() == "true"
+if DEMO_MODE:
+    GENERATION_ENABLED = False
 
 # ─── Offline demo fixture ─────────────────────────────────────────────────────
 FIXTURES_DIR = _ROOT / "fixtures"

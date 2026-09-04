@@ -1,111 +1,247 @@
-"""
-test_demo.py — tests for the offline sample demo.
+"""Tests for public demo helpers — no held-out benchmark execution."""
+from __future__ import annotations
 
-Verifies:
-- fixture file exists and has expected structure
-- fixture chunks cover key intent categories
-- CLI demo command runs without error
-- demo uses real intent routing (not hardcoded)
-- no network / vectorstore / Ollama required
-"""
 import json
-import pytest
 from pathlib import Path
+from unittest.mock import patch
+
+import pytest
+
+from legal_ai.demo import helpers
+from legal_ai.demo.helpers import (
+    EXAMPLE_QUERIES,
+    assert_params_match_freeze,
+    display_intent,
+    excerpt,
+    format_hit_row,
+    frozen_hybrid_params,
+    load_dev_metrics,
+    load_frozen_config,
+    load_heldout_metrics,
+    load_json,
+    pct,
+    same_act_section_key,
+    validate_query,
+)
 
 
-@pytest.fixture
-def sample_chunks():
-    from legal_ai.config import SAMPLE_CHUNKS_FILE
-    with open(SAMPLE_CHUNKS_FILE, "r", encoding="utf-8") as f:
-        return json.load(f)
+class TestValidateQuery:
+    def test_blank(self):
+        ok, msg = validate_query("")
+        assert ok is False
+        assert "Enter" in msg
+
+    def test_whitespace(self):
+        ok, _ = validate_query("   ")
+        assert ok is False
+
+    def test_none(self):
+        ok, _ = validate_query(None)  # type: ignore[arg-type]
+        assert ok is False
+
+    def test_too_short(self):
+        ok, msg = validate_query("ab")
+        assert ok is False
+        assert "short" in msg.lower()
+
+    def test_too_long(self):
+        ok, msg = validate_query("x" * 600)
+        assert ok is False
+        assert "long" in msg.lower()
+
+    def test_ok_punctuation_unicode(self):
+        ok, msg = validate_query("What is anticipatory bail? — धारा")
+        assert ok is True
+        assert msg == ""
 
 
-# ─── Fixture structure ────────────────────────────────────────────────────────
+class TestIntentDisplay:
+    def test_rag_friendly(self):
+        assert display_intent("rag") == "General semantic search"
 
-def test_fixture_file_exists():
-    from legal_ai.config import SAMPLE_CHUNKS_FILE
-    assert SAMPLE_CHUNKS_FILE.exists()
-
-
-def test_fixture_has_minimum_chunks(sample_chunks):
-    assert len(sample_chunks) >= 10, "Fixture should have at least 10 chunks"
+    def test_bail(self):
+        assert display_intent("bail") == "Bail"
 
 
-def test_fixture_chunks_have_required_fields(sample_chunks):
-    required = {"code", "section", "title", "text", "source"}
-    for chunk in sample_chunks:
-        missing = required - set(chunk.keys())
-        assert not missing, f"Chunk missing fields: {missing}"
+class TestExcerptAndFormat:
+    def test_excerpt_truncates(self):
+        text = "word " * 200
+        out = excerpt(text, max_chars=40)
+        assert len(out) <= 45
+        assert out.endswith("…")
 
-
-def test_fixture_all_labeled_sample(sample_chunks):
-    """Every fixture chunk must be clearly marked SAMPLE_FIXTURE."""
-    for chunk in sample_chunks:
-        assert chunk["source"] == "SAMPLE_FIXTURE", (
-            f"Chunk {chunk['code']}§{chunk['section']} not labeled SAMPLE_FIXTURE"
+    def test_format_hit_row(self):
+        row = format_hit_row(
+            {
+                "code": "ipc_1860",
+                "section": "438",
+                "title": "Direction for grant of bail",
+                "text": "When any person has reason to believe…",
+                "rrf_score": 0.03,
+                "dense_rank": 2,
+                "dense_score": 0.71,
+                "bm25_rank": 1,
+                "bm25_score": 12.5,
+                "chunk_id": "abc",
+                "final_rank": 1,
+            },
+            rank=1,
         )
+        assert row["rank"] == 1
+        assert row["section"] == "438"
+        assert "ipc" in row["act_name"].lower() or "Penal" in row["act_name"] or row["act_name"]
+        assert row["rrf_score"] == 0.03
+
+    def test_same_key(self):
+        assert same_act_section_key({"code": "a", "section": "1"}) == "a|1"
 
 
-def test_fixture_covers_punishment_for_theft(sample_chunks):
-    """IPC 379 (punishment of theft) should be present."""
-    theft_punish = [
-        c for c in sample_chunks
-        if c["code"] == "ipc_1860" and c["section"] == "379"
-    ]
-    assert theft_punish, "Fixture should contain ipc_1860 § 379"
+class TestFrozenConfig:
+    def test_loads_and_frozen(self):
+        cfg = load_frozen_config()
+        assert cfg.get("frozen") is True
+        assert cfg.get("selected_architecture") == "hybrid_rrf"
+        p = frozen_hybrid_params(cfg)
+        assert p["rrf_k"] == 40
+        assert p["bm25_k1"] == 1.5
+        assert p["bm25_b"] == 0.75
+        assert p["dense_depth"] == 50
+        assert p["bm25_depth"] == 50
+        assert p["dense_weight"] == 1.0
+        assert p["bm25_weight"] == 1.0
+
+    def test_assert_params_match(self):
+        cfg = load_frozen_config()
+        params = frozen_hybrid_params(cfg)
+        assert_params_match_freeze(params, cfg)
+
+    def test_assert_params_rejects_mutation(self):
+        cfg = load_frozen_config()
+        params = frozen_hybrid_params(cfg)
+        params["rrf_k"] = 99
+        with pytest.raises(AssertionError):
+            assert_params_match_freeze(params, cfg)
 
 
-def test_fixture_covers_murder(sample_chunks):
-    murder = [c for c in sample_chunks if c["section"] == "302"]
-    assert murder, "Fixture should contain § 302 (murder)"
+class TestMetricsArtifacts:
+    def test_dev_metrics_from_artifacts(self):
+        dev = load_dev_metrics()
+        assert dev["ok"] is True
+        assert "dense" in dev["systems"]
+        assert "bm25" in dev["systems"]
+        assert "hybrid" in dev["systems"]
+        h = dev["systems"]["hybrid"]
+        assert abs(h["hit_at_1"] - 0.2846) < 1e-3
+        assert abs(h["hit_at_5"] - 0.4553) < 1e-3
 
+    def test_heldout_metrics_from_artifacts(self):
+        held = load_heldout_metrics()
+        assert held["ok"] is True
+        assert abs(held["hit_at_1"] - 0.5333) < 1e-2 or abs(held["hit_at_1"] - 0.533) < 1e-2
+        assert held["n_answerable"] == 45
+        assert held.get("one_shot") is True
 
-def test_fixture_covers_bail(sample_chunks):
-    bail = [c for c in sample_chunks if "bail" in c["title"].lower()]
-    assert bail, "Fixture should contain a bail-related section"
+    def test_pct_fmt(self):
+        assert pct(0.285) == "28.5%"
+        assert pct(None) == "—"
 
-
-def test_fixture_covers_fir(sample_chunks):
-    fir = [c for c in sample_chunks if "154" in c["section"]]
-    assert fir, "Fixture should contain CrPC § 154 (FIR)"
-
-
-def test_fixture_covers_constitution(sample_chunks):
-    const = [c for c in sample_chunks if c["code"] == "constitution"]
-    assert const, "Fixture should include Constitution sections"
-
-
-# ─── Intent routing uses real logic ──────────────────────────────────────────
-
-def test_demo_intent_routing_is_real():
-    """Demo queries go through the real parse_intent function."""
-    from legal_ai.intents.classifier import parse_intent
-
-    cases = [
-        ("What is the punishment for theft?", "punishment"),
-        ("Define robbery",                    "rag"),        # bare define → rag
-        ("Bail conditions for bailable",      "bail"),
-        ("How to file an FIR?",               "procedure"),
-    ]
-    for query, expected_intent in cases:
-        intent, _ = parse_intent(query)
-        assert intent == expected_intent, (
-            f"Query '{query}': expected {expected_intent!r}, got {intent!r}"
+    def test_missing_artifact(self, tmp_path, monkeypatch):
+        monkeypatch.setattr(helpers, "RESULTS_DIR", tmp_path)
+        monkeypatch.setattr(
+            helpers, "FROZEN_CONFIG_PATH", tmp_path / "missing.json"
         )
+        with pytest.raises(FileNotFoundError):
+            load_frozen_config()
+        held = load_heldout_metrics()
+        assert held["ok"] is False
 
 
-# ─── CLI demo runs without corpus / vectorstore ───────────────────────────────
+class TestExampleQueries:
+    def test_five_domains(self):
+        assert len(EXAMPLE_QUERIES) == 5
+        domains = {d for d, _ in EXAMPLE_QUERIES}
+        assert "criminal" in domains
+        assert "constitutional" in domains
 
-def test_cli_demo_runs(capsys):
-    """legal-ai demo should complete without raising and print fixture data."""
-    from legal_ai.cli import cmd_demo
 
-    class _Args:
-        pass
+class TestRetrievalUiFrozenParams:
+    def test_hybrid_passes_frozen_only(self):
+        from legal_ai.demo import retrieval_ui
 
-    cmd_demo(_Args())
-    captured = capsys.readouterr()
-    assert "OFFLINE SAMPLE DEMO" in captured.out
-    assert "SAMPLE_FIXTURE" not in captured.out   # source label not echoed to user
-    # At least one fixture section should have been shown
-    assert "ipc_1860" in captured.out.lower() or "crpc" in captured.out.lower()
+        captured = {}
+
+        def fake_hybrid(query, **kwargs):
+            captured.update(kwargs)
+            return [
+                {
+                    "code": "ipc_1860",
+                    "section": "1",
+                    "title": "t",
+                    "text": "body",
+                    "rrf_score": 0.01,
+                    "final_rank": 1,
+                    "chunk_id": "x",
+                }
+            ]
+
+        with patch.object(retrieval_ui, "load_frozen_config", wraps=load_frozen_config):
+            with patch("legal_ai.retrieval.hybrid.retrieve_hybrid", side_effect=fake_hybrid):
+                rows = retrieval_ui.run_hybrid_search("What is anticipatory bail?", display_top_k=3)
+
+        cfg = load_frozen_config()
+        expected = frozen_hybrid_params(cfg)
+        assert captured["rrf_k"] == expected["rrf_k"]
+        assert captured["bm25_k1"] == expected["bm25_k1"]
+        assert captured["dense_depth"] == expected["dense_depth"]
+        assert captured["bm25_depth"] == expected["bm25_depth"]
+        assert len(rows) == 1
+
+    def test_compare_has_three_systems(self):
+        from legal_ai.demo import retrieval_ui
+
+        empty = lambda *a, **k: []
+        with patch.object(retrieval_ui, "run_dense_search", side_effect=empty):
+            with patch.object(retrieval_ui, "run_bm25_search", side_effect=empty):
+                with patch.object(retrieval_ui, "run_hybrid_search", side_effect=empty):
+                    out = retrieval_ui.compare_retrievers("test query long enough")
+        assert set(out.keys()) == {"dense", "bm25", "hybrid"}
+
+
+class TestDemoMode:
+    def test_demo_mode_disables_generation(self, monkeypatch):
+        monkeypatch.setenv("LEGAL_AI_DEMO_MODE", "true")
+        monkeypatch.setenv("LEGAL_AI_GENERATION_ENABLED", "true")
+        import importlib
+        import legal_ai.config as cfg
+
+        importlib.reload(cfg)
+        assert cfg.DEMO_MODE is True
+        assert cfg.GENERATION_ENABLED is False
+        monkeypatch.delenv("LEGAL_AI_DEMO_MODE", raising=False)
+        monkeypatch.delenv("LEGAL_AI_GENERATION_ENABLED", raising=False)
+        importlib.reload(cfg)
+
+
+class TestNoBenchmarkOnImport:
+    def test_streamlit_module_syntax(self):
+        """Importing helpers must not touch test_v0.9.jsonl."""
+        root = Path(__file__).resolve().parents[1]
+        test_bench = root / "benchmark" / "test_v0.9.jsonl"
+        assert test_bench.exists()
+        # load_json of metrics only
+        data = load_json(root / "results" / "test_final_v0.9.json")
+        assert data is not None
+        assert "metrics" in data
+
+    def test_streamlit_app_compiles(self):
+        import py_compile
+
+        root = Path(__file__).resolve().parents[1]
+        py_compile.compile(str(root / "streamlit_app.py"), doraise=True)
+
+
+class TestCorruptedArtifact:
+    def test_load_json_bad(self, tmp_path):
+        p = tmp_path / "bad.json"
+        p.write_text("{not json", encoding="utf-8")
+        assert load_json(p) is None

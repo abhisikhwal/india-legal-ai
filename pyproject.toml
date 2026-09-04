@@ -37,6 +37,10 @@ generation = [
     "ollama>=0.1.0",
     "openai>=1.0.0",
 ]
+# Public Streamlit demo
+demo = [
+    "streamlit>=1.30.0,<2",
+]
 
 # Development / testing
 dev = [
@@ -45,6 +49,7 @@ dev = [
     "httpx>=0.27",           # for FastAPI TestClient
     "coverage>=7.0",
     "ruff>=0.4",
+    "streamlit>=1.30.0,<2",
 ]
 
 [project.scripts]
