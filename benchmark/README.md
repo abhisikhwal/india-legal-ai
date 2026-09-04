@@ -28,6 +28,22 @@ The 21 queries in `legacy_21.jsonl` are extracted **verbatim** from
 Hit@1 = 47.6%   Hit@3 = 52.4%   Hit@5 = 52.4%   (21 queries)
 ```
 
+> ⚠️ **LEGACY PRE-CORPUS-CLEANUP BASELINE**
+>
+> This result was produced against the **old 69,357-vector corpus** built
+> before Phase 4A.  The current canonical corpus has **14,146 indexed chunks**
+> (v2.1-phase4a-integrity chunker) after eliminating ~55,000 duplicate/empty
+> chunks and 7 year-as-section false matches.
+>
+> **Do not compare this result directly with future retrieval experiments**
+> run against the 14,146-vector cleaned corpus.  The two corpora have
+> different vector counts, different deduplication, and different chunk IDs.
+> A new benchmark performance number must be established from scratch against
+> the cleaned corpus using the 197-candidate benchmark framework (Phase 3).
+>
+> `results/retrieval_baseline.json` must remain **byte-for-byte unchanged**.
+> It is historical evidence, not a tuning target.
+
 These are retained as a **sanity-check set** — a regression guard to detect
 degradation after any system change.
 
@@ -48,7 +64,8 @@ Candidates are **programmatically generated, source-grounded** benchmark
 queries that have NOT yet been human-verified.
 
 Every **positive** candidate (answerable=true) originates from an actual
-section in the current audited corpus (133 PDFs, 69,357 chunks).
+section in the current audited corpus (133 PDFs, 14,146 indexed chunks
+(Phase 4A integrity — chunker v2.1-phase4a-integrity)).
 
 Every record carries full provenance:
 - `source_document` — filename in `data/corpus_manifest.csv`

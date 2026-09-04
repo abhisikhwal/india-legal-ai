@@ -91,3 +91,7 @@ src/*.egg-info/
 
 # Corpus manifest — committed as audited record; explicitly allowed
 !data/corpus_manifest.csv
+
+# Corpus build dev artifacts
+data/corpus_chunk_stats.json
+data/corpus_integrity_audit.json

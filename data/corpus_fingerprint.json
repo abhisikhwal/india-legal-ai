@@ -1,0 +1,11 @@
+{
+  "chunker_version": "v2.1-phase4a-integrity",
+  "build_date_utc": "2026-09-04T15:21:39Z",
+  "source_pdf_count": 133,
+  "total_chunks": 14147,
+  "non_empty_chunks": 14146,
+  "empty_chunks": 1,
+  "manifest_sha256": "3694c10402d212442f7ec4ab1f247cf5d6c920735d2faffdf77ff057a580e667",
+  "corpus_content_sha256": "8c2e18c9c9848271f952a55e891157013aef3f1481a8410e860b6a17ce88c590",
+  "corpus_dir": "C:\\Users\\Abhinav\\legal_ai\\data\\raw\\central"
+}

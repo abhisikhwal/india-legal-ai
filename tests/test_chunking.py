@@ -61,13 +61,13 @@ class TestSectionRegex:
     """SECTION_RE should match standard Indian Act section numbering."""
 
     @pytest.mark.parametrize("line,expected_section", [
-        ("1. Short title",            "1"),
-        ("2A. Definitions:",          "2A"),
-        ("Section 3 Powers",          "3"),
-        ("10B. Procedure for trial",  "10B"),
-        ("45. Offences by companies", "45"),
-        ("100-A. Insertion",          "100-A"),
-        ("379 Punishment",            "379"),
+        ("1. Short title",             "1"),
+        ("2A. Definitions.",           "2A"),
+        ("Section 3. Powers",          "3"),    # "Section N." format
+        ("10B. Procedure for trial",   "10B"),
+        ("45. Offences by companies",  "45"),
+        ("100A. Insertion",            "100A"),  # Phase 4A: hyphens not in Indian legislation
+        ("379. Punishment for theft",  "379"),   # Phase 4A: separator [.] now required
     ])
     def test_valid_section_lines(self, line, expected_section):
         m = SECTION_RE.match(line)

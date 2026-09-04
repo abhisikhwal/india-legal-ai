@@ -38,7 +38,7 @@ def cmd_demo(args) -> None:
         "╔══════════════════════════════════════════════════════════════════╗\n"
         "║   OFFLINE SAMPLE DEMO  —  India Legal AI                        ║\n"
         "║   Data source: fixtures/sample_chunks.json  (committed fixture) ║\n"
-        "║   NOT real retrieval from the 69,357-chunk vectorstore.          ║\n"
+        "║   NOT real retrieval from the 14,146-chunk vectorstore.          ║\n"
         "╚══════════════════════════════════════════════════════════════════╝"
     )
     print(BANNER)
