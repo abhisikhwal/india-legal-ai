@@ -117,6 +117,14 @@ HUMAN_REVIEW_STATUSES: frozenset[str] = frozenset({
     "rejected",    # human reviewer rejected this record
 })
 
+# AI-assisted / non-expert source review (NOT human legal-expert verification).
+# Distinct from human_review_status / verification_status='human_verified'.
+REVIEW_STATUSES: frozenset[str] = frozenset({
+    "unreviewed",           # not yet subjected to AI-assisted source review
+    "ai_source_reviewed",   # passed AI-assisted source-evidence review
+    "review_required",      # AI review marked uncertain; not evaluable held-out
+})
+
 # ─── Required fields ─────────────────────────────────────────────────────────
 
 REQUIRED_FIELDS: tuple[str, ...] = (
@@ -141,6 +149,8 @@ REQUIRED_FIELDS: tuple[str, ...] = (
     "verification_status",    # Retained for backward compatibility; derived conservatively
     "notes",
 )
+# review_status is optional for legacy adapters / synthetic fixtures.
+# When present it must be one of REVIEW_STATUSES.
 
 # Fields required within each expected_targets entry
 TARGET_FIELDS: tuple[str, ...] = (
@@ -286,9 +296,22 @@ def validate_record(rec: dict[str, Any], *, record_idx: int = -1) -> list[str]:
     if rec.get("human_review_status") not in HUMAN_REVIEW_STATUSES:
         errors.append(f"{loc}: invalid human_review_status '{rec.get('human_review_status')}'.")
 
+    # AI-assisted source review status (optional on older artifacts; required in pool)
+    if "review_status" in rec and rec.get("review_status") not in REVIEW_STATUSES:
+        errors.append(f"{loc}: invalid review_status '{rec.get('review_status')}'.")
+
     # verification_status (backward compat)
     if rec.get("verification_status") not in VERIFICATION_STATUSES:
         errors.append(f"{loc}: invalid verification_status '{rec.get('verification_status')}'.")
+
+    # Never confuse AI source review with human verification
+    if rec.get("verification_status") == "human_verified" and rec.get("review_status") == "ai_source_reviewed":
+        # Allowed only if a separate human approval also set human_review_status=approved
+        if rec.get("human_review_status") != "approved":
+            errors.append(
+                f"{loc}: verification_status='human_verified' is invalid for "
+                "AI-assisted source review without human_review_status='approved'."
+            )
 
     # split
     if rec.get("split") not in SPLITS:

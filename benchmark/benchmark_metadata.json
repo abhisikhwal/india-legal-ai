@@ -1,16 +1,53 @@
 {
-  "benchmark_version": "v0.1-candidate",
-  "schema_version": "3C",
-  "candidate_generator_method": "scripts/build_candidates.py (Phase 3C)",
-  "candidate_generator_date": "2026-09-04T15:22:58.328575+00:00",
+  "benchmark_version": "v0.9-source-reviewed",
+  "schema_version": "3C+ai_review",
+  "review_method": "AI_ASSISTED_SOURCE_REVIEW",
+  "review_status_wording": "ai_source_reviewed",
+  "review_disclaimer": "The held-out set underwent AI-assisted source-evidence review against the supplied statutory excerpts. It has not been independently validated by a legal expert.",
+  "candidate_generator_method": "scripts/build_candidates.py (Phase 3C) + AI_ASSISTED_SOURCE_REVIEW",
+  "candidate_generator_date": "2026-09-04T16:43:36.273424+00:00",
   "corpus_manifest_sha256": "3694c10402d212442f7ec4ab1f247cf5d6c920735d2faffdf77ff057a580e667",
-  "candidate_count": 197,
-  "answerable_count": 183,
+  "corpus_content_sha256": "8c2e18c9c9848271f952a55e891157013aef3f1481a8410e860b6a17ce88c590",
+  "candidate_count": 182,
+  "answerable_count": 168,
   "no_answer_count": 14,
-  "provenance_valid_count": 183,
-  "provenance_incomplete_count": 0,
-  "provenance_invalid_count": 0,
-  "source_validated_count": 146,
-  "failure_categories": {},
-  "notes": "verification_status='source_validated' means structural provenance (act+section in vectorstore with non-empty text, source_document in manifest) has been confirmed AND lightweight semantic check passed. It does NOT constitute human verification of query-ground-truth alignment. human_verified must only be set after explicit human review via review_queue.csv. CHUNK_TEXT_EMPTY is a chunker structural issue (NOT scanned PDFs). source_text_sha256=null means no text was available; SHA256 of empty string is never stored."
+  "dev_count": 132,
+  "test_count": 50,
+  "test_answerable_count": 45,
+  "test_no_answer_count": 5,
+  "test_group_count": 43,
+  "dev_group_count": 116,
+  "review_decision_counts": {
+    "APPROVE": 30,
+    "EDIT": 20,
+    "REJECT": 13,
+    "UNCERTAIN": 2
+  },
+  "rejected_ids_removed": [
+    "c012",
+    "c057",
+    "c084",
+    "c125",
+    "c128",
+    "c129",
+    "c130",
+    "c133",
+    "c136",
+    "c145",
+    "c157",
+    "c165",
+    "c179"
+  ],
+  "uncertain_ids_quarantined": [
+    "c052",
+    "c153"
+  ],
+  "frozen_artifacts": {
+    "test": "benchmark/test_v0.9.jsonl",
+    "dev": "benchmark/dev_v0.9.jsonl",
+    "review_required": "benchmark/review_required.jsonl",
+    "rejected_audit": "benchmark/rejected_from_test_review.jsonl",
+    "review_audit_dir": "benchmark/reviews/"
+  },
+  "notes": "verification_status never set to human_verified by this review. review_status='ai_source_reviewed' means AI-assisted source-evidence review only. Quality preferred over maintaining n=65 held-out size."
 }

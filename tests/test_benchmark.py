@@ -934,3 +934,111 @@ class TestBenchmarkMetadata:
         meta = json.loads(self.META.read_text("utf-8"))
         assert not meta["benchmark_version"].startswith("v1"), \
             "Do not call it v1.0 until human review is complete"
+        assert "human-verified" not in meta["benchmark_version"].lower()
+        assert "source-reviewed" in meta["benchmark_version"]
+
+
+# ─── 13. AI-assisted source review freeze (v0.9) ─────────────────────────────
+
+REJECTED_IDS = {
+    "c012", "c057", "c084", "c125", "c128", "c129", "c130",
+    "c133", "c136", "c145", "c157", "c165", "c179",
+}
+UNCERTAIN_IDS = {"c052", "c153"}
+TEST_V09 = BENCH_DIR / "test_v0.9.jsonl"
+DEV_V09 = BENCH_DIR / "dev_v0.9.jsonl"
+REVIEW_REQUIRED = BENCH_DIR / "review_required.jsonl"
+REVIEWED_CSV = BENCH_DIR / "reviews" / "test_review_pack_reviewed.csv"
+
+
+@pytest.mark.skipif(not TEST_V09.exists(), reason="test_v0.9.jsonl not generated")
+class TestAISourceReviewFreeze:
+    def test_rejected_ids_absent_from_test(self):
+        test = load_jsonl(TEST_V09)
+        ids = {r["id"] for r in test}
+        assert ids.isdisjoint(REJECTED_IDS)
+
+    def test_rejected_ids_absent_from_candidates(self):
+        ids = {r["id"] for r in load_jsonl(CANDS)}
+        assert ids.isdisjoint(REJECTED_IDS)
+
+    def test_uncertain_excluded_from_evaluable_test(self):
+        test = load_jsonl(TEST_V09)
+        ids = {r["id"] for r in test}
+        assert ids.isdisjoint(UNCERTAIN_IDS)
+        quarantined = load_jsonl(REVIEW_REQUIRED)
+        qids = {r["id"] for r in quarantined}
+        assert UNCERTAIN_IDS <= qids
+
+    def test_zero_group_overlap_frozen(self):
+        test = load_jsonl(TEST_V09)
+        dev = load_jsonl(DEV_V09)
+        overlap = {r["group_id"] for r in test} & {r["group_id"] for r in dev}
+        assert overlap == set()
+
+    def test_retained_targets_exist_in_corpus(self):
+        """Every retained answerable test target must resolve in the corpus."""
+        from legal_ai.config import CORPUS_DIR
+        from legal_ai.ingestion.chunker import chunk_pdf
+        import hashlib
+
+        test = [
+            r for r in load_jsonl(TEST_V09)
+            if r.get("answerable")
+        ]
+        needed = {t["source_chunk_id"] for r in test for t in r["expected_targets"]}
+        index = {}
+        for pdf in CORPUS_DIR.glob("*.pdf"):
+            for chunk in chunk_pdf(pdf):
+                if chunk["id"] in needed:
+                    index[chunk["id"]] = chunk
+        for rid_rec in test:
+            for t in rid_rec["expected_targets"]:
+                chunk = index.get(t["source_chunk_id"])
+                assert chunk is not None, f"{rid_rec['id']}: missing chunk"
+                assert chunk["code"] == t["act"]
+                assert str(chunk["section"]) == str(t["section"])
+                assert chunk["text"].strip()
+                sha = hashlib.sha256(chunk["text"].encode()).hexdigest()
+                assert sha == t["source_text_sha256"]
+
+    def test_no_retained_test_is_human_verified(self):
+        test = load_jsonl(TEST_V09)
+        for r in test:
+            assert r.get("verification_status") != "human_verified"
+            assert r.get("human_review_status") != "approved"
+            assert r.get("review_status") == "ai_source_reviewed"
+
+    def test_review_decision_totals_consistent(self):
+        """APPROVE+EDIT+REJECT+UNCERTAIN must equal original 65 unique IDs."""
+        import csv
+        from collections import Counter
+        rows = list(csv.DictReader(REVIEWED_CSV.open(encoding="utf-8-sig")))
+        by_id = {
+            row["id"]: (row.get("review_decision") or "").strip().upper()
+            for row in rows
+        }
+        counts = Counter(by_id.values())
+        assert counts["APPROVE"] == 30
+        assert counts["EDIT"] == 20
+        assert counts["REJECT"] == 13
+        assert counts["UNCERTAIN"] == 2
+        assert sum(counts.values()) == 65
+        test = load_jsonl(TEST_V09)
+        assert len(test) == counts["APPROVE"] + counts["EDIT"]
+        assert len(test) == 50
+
+    def test_test_answerable_no_answer_counts(self):
+        test = load_jsonl(TEST_V09)
+        ans = sum(1 for r in test if r.get("answerable"))
+        noa = sum(1 for r in test if not r.get("answerable"))
+        assert ans + noa == len(test)
+        assert ans == 45
+        assert noa == 5
+
+    def test_readme_disclaims_human_verification(self):
+        text = (BENCH_DIR / "README.md").read_text(encoding="utf-8")
+        assert "AI-assisted source-evidence review" in text
+        assert "legal expert" in text.lower()
+        assert "human_verified" in text
+        assert "v0.9-source-reviewed" in text
