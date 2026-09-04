@@ -1,0 +1,130 @@
+[
+  {
+    "code": "ipc_1860",
+    "section": "299",
+    "title": "Culpable homicide",
+    "text": "Whoever causes death by doing an act with the intention of causing death, or with the intention of causing such bodily injury as is likely to cause death, or with the knowledge that he is likely by such act to cause death, commits the offence of culpable homicide.",
+    "type": "act",
+    "source": "SAMPLE_FIXTURE"
+  },
+  {
+    "code": "ipc_1860",
+    "section": "300",
+    "title": "Murder",
+    "text": "Except in the cases hereinafter excepted, culpable homicide is murder, if the act by which the death is caused is done with the intention of causing death, or if it is done with the intention of causing such bodily injury as the offender knows to be likely to cause the death of the person to whom the harm is caused.",
+    "type": "act",
+    "source": "SAMPLE_FIXTURE"
+  },
+  {
+    "code": "ipc_1860",
+    "section": "302",
+    "title": "Punishment for murder",
+    "text": "Whoever commits murder shall be punished with death, or imprisonment for life, and shall also be liable to fine.",
+    "type": "act",
+    "source": "SAMPLE_FIXTURE"
+  },
+  {
+    "code": "ipc_1860",
+    "section": "378",
+    "title": "Theft",
+    "text": "Whoever, intending to take dishonestly any moveable property out of the possession of any person without that person's consent, moves that property in order to such taking, is said to commit theft.",
+    "type": "act",
+    "source": "SAMPLE_FIXTURE"
+  },
+  {
+    "code": "ipc_1860",
+    "section": "379",
+    "title": "Punishment of theft",
+    "text": "Whoever commits theft shall be punished with imprisonment of either description for a term which may extend to three years, or with fine, or with both.",
+    "type": "act",
+    "source": "SAMPLE_FIXTURE"
+  },
+  {
+    "code": "ipc_1860",
+    "section": "383",
+    "title": "Extortion",
+    "text": "Whoever intentionally puts any person in fear of any injury to that person, or to any other, and thereby dishonestly induces the person so put in fear to deliver to any person any property or valuable security, or anything signed or sealed which may be converted into a valuable security, commits extortion.",
+    "type": "act",
+    "source": "SAMPLE_FIXTURE"
+  },
+  {
+    "code": "ipc_1860",
+    "section": "390",
+    "title": "Robbery",
+    "text": "In all robbery there is either theft or extortion. When theft is robbery: Theft is robbery if, in order to the committing of the theft, or in committing the theft, or in carrying away or attempting to carry away property obtained by the theft, the offender, for that end, voluntarily causes or attempts to cause to any person death or hurt or wrongful restraint, or fear of instant death or of instant hurt, or of instant wrongful restraint.",
+    "type": "act",
+    "source": "SAMPLE_FIXTURE"
+  },
+  {
+    "code": "ipc_1860",
+    "section": "392",
+    "title": "Punishment for robbery",
+    "text": "Whoever commits robbery shall be punished with rigorous imprisonment for a term which may extend to ten years, and shall also be liable to fine; and, if the robbery be committed on the highway between sunset and sunrise, the imprisonment may be extended to fourteen years.",
+    "type": "act",
+    "source": "SAMPLE_FIXTURE"
+  },
+  {
+    "code": "ipc_1860",
+    "section": "415",
+    "title": "Cheating",
+    "text": "Whoever, by deceiving any person, fraudulently or dishonestly induces the person so deceived to deliver any property to any person, or to consent that any person shall retain any property, or intentionally induces the person so deceived to do or omit to do anything which he would not do or omit if he were not so deceived, and which act or omission causes or is likely to cause damage or harm to that person in body, mind, reputation or property, is said to cheat.",
+    "type": "act",
+    "source": "SAMPLE_FIXTURE"
+  },
+  {
+    "code": "ipc_1860",
+    "section": "499",
+    "title": "Defamation",
+    "text": "Whoever, by words either spoken or intended to be read, or by signs or by visible representations, makes or publishes any imputation concerning any person intending to harm, or knowing or having reason to believe that such imputation will harm, the reputation of such person, is said, except in the cases hereinafter expected, to defame that person.",
+    "type": "act",
+    "source": "SAMPLE_FIXTURE"
+  },
+  {
+    "code": "ipc_1860",
+    "section": "500",
+    "title": "Punishment for defamation",
+    "text": "Whoever defames another shall be punished with simple imprisonment for a term which may extend to two years, or with fine, or with both.",
+    "type": "act",
+    "source": "SAMPLE_FIXTURE"
+  },
+  {
+    "code": "crpc_1973",
+    "section": "154",
+    "title": "Information in cognizable cases (FIR)",
+    "text": "Every information relating to the commission of a cognizable offence, if given orally to an officer in charge of a police station, shall be reduced to writing by him or under his direction, and be read over to the informant; and every such information, whether given in writing or reduced to writing as aforesaid, shall be signed by the person giving it, and the substance thereof shall be entered in a book to be kept by such officer in such form as the State Government may prescribe in this behalf.",
+    "type": "act",
+    "source": "SAMPLE_FIXTURE"
+  },
+  {
+    "code": "crpc_1973",
+    "section": "436",
+    "title": "In what cases bail to be taken",
+    "text": "When any person other than a person accused of a non-bailable offence is arrested or detained without warrant by an officer in charge of a police station, or appears or is brought before a Court, and is prepared at any time while in the custody of such officer or at any stage of the proceeding before such Court to give bail, such person shall be released on bail.",
+    "type": "act",
+    "source": "SAMPLE_FIXTURE"
+  },
+  {
+    "code": "crpc_1973",
+    "section": "437",
+    "title": "When bail may be taken in case of non-bailable offence",
+    "text": "When any person accused of, or suspected of, the commission of any non-bailable offence is arrested or detained without warrant by an officer in charge of a police station or appears or is brought before a Court other than the High Court or Court of Session, he may be released on bail.",
+    "type": "act",
+    "source": "SAMPLE_FIXTURE"
+  },
+  {
+    "code": "constitution",
+    "section": "14",
+    "title": "Right to equality",
+    "text": "The State shall not deny to any person equality before the law or the equal protection of the laws within the territory of India.",
+    "type": "act",
+    "source": "SAMPLE_FIXTURE"
+  },
+  {
+    "code": "constitution",
+    "section": "19",
+    "title": "Protection of certain rights regarding freedom of speech, etc.",
+    "text": "All citizens shall have the right to freedom of speech and expression; to assemble peaceably and without arms; to form associations or unions; to move freely throughout the territory of India; to reside and settle in any part of the territory of India; and to practise any profession, or to carry on any occupation, trade or business.",
+    "type": "act",
+    "source": "SAMPLE_FIXTURE"
+  }
+]

@@ -68,8 +68,8 @@ Legal research in India means navigating dense, cross-referenced Acts across dec
  │  Keyword fallback  (if no strong semantic match)           │
  │       │                                                    │
  │       ▼  app/backend/chain_retrieval.py  (optional)        │
- │  Multi-hop:  Definition → Punishment → Procedure           │
- │              → Safeguards  (4 targeted sub-queries)        │
+ │  Chain:  Definition → Punishment → Procedure → Safeguards  │
+ │          (4 independent augmented sub-queries)             │
  │       │                                                    │
  │       ▼  app/backend/query_handler.py  (optional)          │
  │  Grounded LLM answer  (Ollama / Mistral, local)            │
@@ -78,8 +78,8 @@ Legal research in India means navigating dense, cross-referenced Acts across dec
  ┌───────┼────────────────────────────────────────────────────┐
  │       ▼           INTERFACES                               │
  │  streamlit_app.py   — visual demo UI                       │
- │  src/api.py         — FastAPI REST endpoint                │
- │  src/cli.py         — command-line interface               │
+ │  legal_ai.api.app   — FastAPI REST endpoint                │
+ │  legal_ai.cli       — command-line interface               │
  └────────────────────────────────────────────────────────────┘
 ```
 
@@ -191,7 +191,7 @@ cp .env.example .env
 Place PDF files in `data/raw/central/`, then run:
 
 ```python
-from app.backend.statutes import build_vectorstore
+from legal_ai.ingestion.indexer import build_vectorstore
 build_vectorstore()
 ```
 
@@ -211,14 +211,15 @@ streamlit run streamlit_app.py
 ### Run the REST API
 
 ```bash
-python -m src.cli --serve
+legal-ai serve
 # Swagger docs: http://localhost:8000/docs
 ```
 
 ### Query from CLI
 
 ```bash
-python -m src.cli --interactive
+legal-ai demo        # offline sample (no corpus required)
+legal-ai evaluate    # run evaluation suite against local vectorstore
 ```
 
 ---
@@ -281,7 +282,7 @@ india-legal-ai/
 │   ├── statutes.py              # PDF chunking + ChromaDB build/load
 │   ├── rag_agent.py             # Semantic search + keyword fallback
 │   ├── intents.py               # Regex intent classifier (10 active intents)
-│   ├── chain_retrieval.py       # Multi-hop pipeline (def→pun→proc→safe)
+│   ├── chain_retrieval.py       # Four-stage retrieval chain (def→pun→proc→safe)
 │   ├── query_handler.py         # LLM answer generation via Ollama
 │   └── api.py                   # FastAPI app
 ├── src/

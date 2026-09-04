@@ -28,9 +28,9 @@ if str(ROOT) not in sys.path:
 @st.cache_resource(show_spinner="Loading RAG pipeline…")
 def load_pipeline():
     try:
-        from app.backend.rag_agent import answer, retrieve_statutes
-        from app.backend.chain_retrieval import chain_retrieve_legal_info
-        from app.backend.intents import parse_intent
+        from legal_ai.retrieval.engine import answer, retrieve_statutes
+        from legal_ai.retrieval.chain import chain_retrieve_legal_info
+        from legal_ai.intents.classifier import parse_intent
         return answer, retrieve_statutes, chain_retrieve_legal_info, parse_intent, True
     except Exception as e:
         return None, None, None, None, False
@@ -75,8 +75,9 @@ st.markdown("Ask any question about Indian law. The system retrieves relevant st
 if not pipeline_ok:
     st.error(
         "**Vector store not found.** "
-        "Run `from app.backend.statutes import build_vectorstore; build_vectorstore()` "
-        "from the project root first, then restart this app.",
+        "Run `from legal_ai.ingestion.indexer import build_vectorstore; build_vectorstore()` "
+        "from the project root first, then restart this app.  "
+        "For an offline demo without the corpus, run `legal-ai demo` from the terminal.",
         icon="🚫"
     )
     st.stop()
@@ -151,7 +152,7 @@ with tab_quick:
 
 with tab_chain:
     st.markdown("""
-**Multi-hop chain retrieval** runs four targeted sub-queries in sequence:
+**Four-stage retrieval chain** runs four independently augmented sub-queries:
 1. **Definition** — what does this term mean in law?
 2. **Punishment** — what are the penalties?
 3. **Procedure** — how is this investigated / tried?

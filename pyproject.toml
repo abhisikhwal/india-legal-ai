@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "legal-ai"
+version = "0.2.0"
+description = "Retrieval-Augmented Generation over Indian legal statutes"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Abhinav Sikhwal" }]
+license = { text = "MIT" }
+keywords = ["legal", "rag", "nlp", "india", "retrieval"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+# ─── Core dependencies (retrieval + API, no LLM required) ────────────────────
+dependencies = [
+    "fastapi>=0.110,<1",
+    "uvicorn[standard]>=0.29,<1",
+    "pydantic>=2.0,<3",
+    "sentence-transformers>=2.7,<4",
+    "chromadb>=1.0.7,<2",
+    "pandas>=2.0,<3",
+    "numpy>=1.24,<2",        # <2 required for sentence-transformers compatibility
+    "pymupdf>=1.23,<2",      # fitz — PDF parsing
+    "tqdm>=4.60,<5",
+    "python-dotenv>=1.0,<2",
+]
+
+[project.optional-dependencies]
+# LLM generation (Ollama / OpenAI — not required for retrieval)
+generation = [
+    "ollama>=0.1.0",
+    "openai>=1.0.0",
+]
+
+# Development / testing
+dev = [
+    "pytest>=8.0,<10",
+    "pytest-asyncio>=0.23",
+    "httpx>=0.27",           # for FastAPI TestClient
+    "coverage>=7.0",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+legal-ai = "legal_ai.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"legal_ai" = ["py.typed"]
+
+# ─── Pytest ───────────────────────────────────────────────────────────────────
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+# ─── Ruff (linter) ────────────────────────────────────────────────────────────
+[tool.ruff]
+line-length = 100
+target-version = "py310"

@@ -83,5 +83,11 @@ data/parsed_structured/
 data/summaries/
 data/summarization_dataset_batch.json
 
+# Ruff cache
+.ruff_cache/
+
+# Editable-install artefacts
+src/*.egg-info/
+
 # Corpus manifest — committed as audited record; explicitly allowed
 !data/corpus_manifest.csv
