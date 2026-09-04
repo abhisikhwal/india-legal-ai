@@ -1,0 +1,60 @@
+# /etc/systemd/system/india-legal-ai.service
+#
+# Install:
+#   sudo cp deploy/india-legal-ai.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now india-legal-ai
+#
+# Adjust User=, WorkingDirectory=, and paths to match the VPS layout.
+
+[Unit]
+Description=India Legal AI public Streamlit demo
+Documentation=https://github.com/abhisikhwal/india-legal-ai
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/india-legal-ai/app
+
+# Private env file (mode 0640, owned by root:www-data) — NOT in git
+EnvironmentFile=-/opt/india-legal-ai/env.deploy
+
+Environment=LEGAL_AI_DEMO_MODE=true
+Environment=LEGAL_AI_GENERATION_ENABLED=false
+Environment=PYTHONUNBUFFERED=1
+Environment=HOME=/opt/india-legal-ai/run
+Environment=HF_HOME=/var/cache/india-legal-ai/huggingface
+Environment=TRANSFORMERS_CACHE=/var/cache/india-legal-ai/transformers
+Environment=SENTENCE_TRANSFORMERS_HOME=/var/cache/india-legal-ai/sentence-transformers
+
+ExecStart=/opt/india-legal-ai/venv/bin/streamlit run streamlit_app.py \
+    --server.address 127.0.0.1 \
+    --server.port 8502 \
+    --server.headless true \
+    --browser.gatherUsageStats false \
+    --server.fileWatcherType none
+
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=300
+
+# Soft resource bounds (portfolio demo — not SaaS)
+MemoryMax=3G
+TasksMax=256
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=india-legal-ai
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/india-legal-ai/data /opt/india-legal-ai/logs /opt/india-legal-ai/app /opt/india-legal-ai/run /var/cache/india-legal-ai
+
+[Install]
+WantedBy=multi-user.target

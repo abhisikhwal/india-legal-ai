@@ -1,0 +1,35 @@
+# Caddy reverse proxy snippet — India Legal AI
+#
+# IMPORTANT: MERGE this site block into the VPS's existing Caddyfile.
+# Do NOT replace the full Caddy configuration — this host already serves
+# other production sites on the same server.
+#
+# Intended public hostname (not claimed live until deployment is verified):
+#   legal-ai.abhinavsikhwal.com
+#
+# DNS is managed in Cloudflare. Prefer SSL/TLS Full (strict) once the
+# origin has a valid certificate (Caddy ACME or Cloudflare origin cert).
+# See docs/deployment.md.
+
+legal-ai.abhinavsikhwal.com {
+	encode gzip
+
+	# Streamlit uses HTTP + WebSockets; reverse_proxy handles both.
+	reverse_proxy 127.0.0.1:8502 {
+		header_up Host {host}
+		header_up X-Real-IP {remote_host}
+		header_up X-Forwarded-For {remote_host}
+		header_up X-Forwarded-Proto {scheme}
+	}
+
+	header {
+		# Mild hardening; Streamlit still serves the app UI
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+
+	log {
+		output file /var/log/caddy/india-legal-ai.log
+	}
+}

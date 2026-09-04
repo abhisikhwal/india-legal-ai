@@ -1,0 +1,24 @@
+# Optional production Streamlit config.
+# Prefer binding via systemd CLI flags; copy this only if you need a file overlay:
+#   cp deploy/streamlit.server.toml /opt/india-legal-ai/app/.streamlit/config.toml
+
+[theme]
+base = "light"
+primaryColor = "#1f4b7a"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f8fafc"
+textColor = "#111827"
+font = "sans serif"
+
+[server]
+address = "127.0.0.1"
+port = 8502
+headless = true
+enableCORS = true
+enableXsrfProtection = true
+fileWatcherType = "none"
+# Do not serve arbitrary static files from the project tree
+enableStaticServing = false
+
+[browser]
+gatherUsageStats = false

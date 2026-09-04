@@ -221,6 +221,12 @@ class TestDemoMode:
         monkeypatch.delenv("LEGAL_AI_GENERATION_ENABLED", raising=False)
         importlib.reload(cfg)
 
+    def test_query_length_limit_exists(self):
+        assert helpers.MAX_QUERY_CHARS == 500
+        ok, msg = validate_query("x" * 501)
+        assert ok is False
+        assert "long" in msg.lower()
+
 
 class TestNoBenchmarkOnImport:
     def test_streamlit_module_syntax(self):

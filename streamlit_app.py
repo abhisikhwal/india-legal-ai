@@ -65,8 +65,12 @@ st.markdown(
 @st.cache_resource(show_spinner=False)
 def _warmup_resources():
     """Load frozen config + warm dense/BM25 backends once."""
+    import logging
+
+    from legal_ai.config import DEMO_MODE
     from legal_ai.demo.helpers import load_frozen_config, frozen_hybrid_params
 
+    log = logging.getLogger("legal_ai.demo")
     cfg = load_frozen_config()
     params = frozen_hybrid_params(cfg)
     status = {"config_ok": True, "index_ok": False, "error": None, "params": params}
@@ -79,13 +83,19 @@ def _warmup_resources():
         get_bm25_index(k1=params["bm25_k1"], b=params["bm25_b"])
         status["index_ok"] = True
         status["n_vectors"] = vs.count()
-    except Exception as exc:  # public-safe message only
-        status["error"] = (
-            "Retrieval index is unavailable in this environment. "
-            "Build the local vectorstore from your corpus, or use the offline "
-            "`legal-ai demo` sample. Details: index/model load failed."
-        )
-        status["detail"] = str(exc)[:200]
+    except Exception:
+        # Log server-side only — never surface paths/tracebacks to the browser
+        log.exception("retrieval index warmup failed")
+        if DEMO_MODE:
+            status["error"] = (
+                "Search is temporarily unavailable. "
+                "Please try again later."
+            )
+        else:
+            status["error"] = (
+                "Retrieval index is unavailable in this environment. "
+                "Build or sync the local vectorstore, then restart the app."
+            )
     return status
 
 

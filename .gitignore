@@ -38,6 +38,16 @@ ENV/
 .env
 .env.local
 .env.*.local
+env.deploy
+**/env.deploy
+
+# Model / embedding caches (local or server)
+.cache/
+**/huggingface/
+**/sentence-transformers/
+**/transformers/cache/
+*.bin
+*.onnx
 
 # Jupyter Notebook
 .ipynb_checkpoints
@@ -53,6 +63,13 @@ extracted_texts/
 # Logs
 *.log
 logs/
+**/india-legal-ai.log
+
+# Temporary deployment scratch
+deploy/*.local
+deploy/secrets/
+tmp/
+temp/
 
 # Testing
 .pytest_cache/

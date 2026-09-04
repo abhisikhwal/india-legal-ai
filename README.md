@@ -118,7 +118,7 @@ Raw PDFs and local ChromaDB are **not** committed. Rebuild locally from your own
 
 ```bash
 pip install -e ".[demo]"
-# Full corpus: place PDFs under data/raw/central/ and build the index (see below)
+# Full corpus: sync or build the Chroma index under data/vectorstore/central/
 set LEGAL_AI_DEMO_MODE=true          # Windows
 # export LEGAL_AI_DEMO_MODE=true     # Unix
 streamlit run streamlit_app.py
@@ -127,6 +127,10 @@ streamlit run streamlit_app.py
 **Tabs:** Search (default) · Compare Retrievers · Evaluation · Architecture
 
 LLM generation is **intentionally omitted** from the public demo (evidence-first, deployable without Ollama).
+
+### VPS / public HTTPS
+
+Full production layout (systemd + Caddy, localhost-only Streamlit, private vectorstore): see [docs/deployment.md](docs/deployment.md) and templates under `deploy/`.
 
 ### Offline sample (no corpus)
 
@@ -138,7 +142,9 @@ Uses committed fixtures only — not the full 14k interactive demo.
 
 ### Live Demo URL
 
-Placeholder until a publicly redistributable index/corpus path is confirmed. See [docs/deployment.md](docs/deployment.md).
+Not live yet. Intended hostname after VPS verification:
+`https://legal-ai.abhinavsikhwal.com` — keep the badge/link as a placeholder
+until HTTPS smoke passes.
 
 Recruiter path: [docs/recruiter_walkthrough.md](docs/recruiter_walkthrough.md) · Portfolio copy: [docs/portfolio_blurb.md](docs/portfolio_blurb.md)
 
