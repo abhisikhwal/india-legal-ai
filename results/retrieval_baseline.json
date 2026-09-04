@@ -1,0 +1,29 @@
+{
+  "top_k": 5,
+  "n_queries": 21,
+  "hit_at_1": 0.4762,
+  "hit_at_3": 0.5238,
+  "hit_at_5": 0.5238,
+  "hit_at_1_count": 10,
+  "hit_at_3_count": 11,
+  "hit_at_5_count": 11,
+  "intent_accuracy": 1.0,
+  "mean_rank_successful_queries": 1.5,
+  "avg_latency_ms": 1423.8,
+  "embedding_model": "all-MiniLM-L6-v2",
+  "distance_metric": "cosine",
+  "max_cosine_distance": 0.35,
+  "corpus_documents": 133,
+  "text_producing_documents": 132,
+  "indexed_chunks": 69357,
+  "run_date": "2026-09-04T11:04:10.672182Z",
+  "notes": [
+    "Evaluation set contains only 21 labelled queries — not a broad benchmark.",
+    "Latency includes cold-start model warm-up (SentenceTransformer load).",
+    "100% intent accuracy reflects rule-based classifier on small matched eval set; not a general model claim.",
+    "MAX_COSINE_DISTANCE = 0.35 is the initial uncalibrated threshold.",
+    "This is a Phase 2A baseline result; not a production benchmark.",
+    "section matching uses word-boundary regex (Phase 2A fix)",
+    "Mean Rank excludes misses (queries where correct section was not retrieved)."
+  ]
+}

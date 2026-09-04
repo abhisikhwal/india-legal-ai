@@ -76,3 +76,12 @@ dmypy.json
 Thumbs.db
 .DS_Store
 
+
+# Generated corpus intermediates (derived from PDFs; not source files)
+data/parsed_enriched/
+data/parsed_structured/
+data/summaries/
+data/summarization_dataset_batch.json
+
+# Corpus manifest — committed as audited record; explicitly allowed
+!data/corpus_manifest.csv

@@ -1,39 +1,46 @@
-# Python 3.8+ required
-# Install: pip install -r requirements.txt
-# Then run: python -m spacy download en_core_web_sm
+# ============================================================
+# India Legal AI — Dependency Manifest
+# Python 3.9+ required
+#
+# Install core:         pip install -r requirements.txt
+# Install dev/test:     pip install -r requirements.txt -r requirements-dev.txt
+# Install with LLMs:    pip install -r requirements.txt ollama openai
+#
+# After install, run:   python -m spacy download en_core_web_sm
+# ============================================================
 
-# Core dependencies
-pandas>=1.5.0
-numpy>=1.21.0
+# ─── Core — PDF processing ───────────────────────────────────────────────────
+pymupdf>=1.23.0,<1.26.0      # imports as `fitz`; used by statutes.py
+pypdf>=3.0.0,<4.0.0          # used by pdf_extractor.py
+pdfplumber>=0.9.0,<1.0.0
 
-# PDF processing
-pymupdf>=1.23.0          # imports as `fitz`; used by statutes.py and smart_extractor
-pypdf>=3.0.0             # used by pdf_extractor.py (replaces deprecated PyPDF2)
-pdfplumber>=0.9.0
+# ─── Core — NLP & embeddings ─────────────────────────────────────────────────
+sentence-transformers>=2.2.0,<3.0.0
+spacy>=3.4.0,<4.0.0
 
-# NLP and embeddings
-sentence-transformers>=2.2.0
-spacy>=3.4.0
+# ─── Core — Vector database ──────────────────────────────────────────────────
+# Tested with chromadb 1.0.7.  Pin to major version 1 — the 0.x→1.x jump
+# changed collection storage; rebuild data/vectorstore/central/ when upgrading.
+chromadb>=1.0.7,<2
 
-# Vector databases
-chromadb>=0.4.0
-# optional: faiss-cpu>=1.7.0
-
-# Web framework
-fastapi>=0.100.0
-uvicorn[standard]>=0.22.0
-
-# Demo UI
-streamlit>=1.30.0
-
-# Utilities
+# ─── Core — Data & utilities ─────────────────────────────────────────────────
+pandas>=1.5.0,<3.0.0
+numpy>=1.21.0,<2.0.0
 tqdm>=4.64.0
 python-dotenv>=1.0.0
 
-# Optional: For enhanced NLP
-# spacy-transformers>=3.4.0
-# transformers>=4.20.0
+# ─── Core — API server ───────────────────────────────────────────────────────
+fastapi>=0.100.0,<1.0.0
+uvicorn[standard]>=0.22.0
 
-# Optional: For LLM integration (summarization + query_handler)
+# ─── Core — Demo UI ──────────────────────────────────────────────────────────
+streamlit>=1.30.0
+
+# ─── Optional: LLM generation ────────────────────────────────────────────────
+# Uncomment to enable Ollama (local) and / or OpenAI (cloud) generation.
+# Ollama must be running locally (https://ollama.ai).
 # ollama>=0.1.0
 # openai>=1.0.0
+
+# ─── Optional: Legacy FAISS (not used in current canonical path) ─────────────
+# faiss-cpu>=1.7.0

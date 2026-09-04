@@ -9,11 +9,11 @@
 
 | Metric | Value |
 |--------|-------|
-| Legal acts processed | **135 central government acts** |
-| Statute sections indexed | **65,000+ chunks** |
-| Summaries generated | **13,700+ section summaries** |
+| Legal acts processed | **133 central government acts** (132 text-producing; 1 scanned/no-text) |
+| Statute sections indexed | **69,357 chunks** |
+| Section summaries | **13,640 verified section summaries across 27 acts** |
 | Extracted text | **~37 MB** of structured legal content |
-| Years covered | **1871 – 2025** |
+| Years covered | **1860 – 2025** |
 | Domains | Criminal, Civil, Tax, IP, Environment, Labour, Corporate, Constitutional |
 
 The full corpus spans the breadth of Indian central legislation — from the IPC 1860 and Constitution to the BNS 2023, Companies Act 2013, GST Acts, POCSO 2012, NDPS 1985, IT Act 2000, and many more.
@@ -26,12 +26,12 @@ The full corpus spans the breadth of Indian central legislation — from the IPC
 
 Legal research in India means navigating dense, cross-referenced Acts across decades of legislation. This system:
 
-1. **Extracts** 135+ Acts from raw PDFs — chunked section-by-section with rich metadata (act name, year, chapter, section number, ministry, doc type, page)
+1. **Extracts** 133 Acts from raw PDFs — chunked section-by-section with rich metadata (act name, year, chapter, section number, ministry, doc type, page)
 2. **Embeds** every section using Sentence-BERT (`all-MiniLM-L6-v2`)
 3. **Indexes** them in a ChromaDB vector store for sub-second semantic retrieval
-4. **Routes** queries through a 20+ intent classifier (punishment, definition, bail, procedure, elements, scope…)
+4. **Routes** queries through a 10-intent classifier (punishment, definition, bail, procedure, elements, scope…)
 5. **Retrieves** the most relevant sections via semantic search with a keyword fallback
-6. **Summarises** sections using a local LLM (Ollama / Mistral) — 13,700+ summaries pre-generated
+6. **Summarises** sections using a local LLM (Ollama / Mistral) — 13,640 summaries pre-generated across 27 acts
 7. **Answers** questions by grounding LLM output in retrieved statute text (RAG)
 
 ---
@@ -42,17 +42,17 @@ Legal research in India means navigating dense, cross-referenced Acts across dec
  ┌────────────────────────────────────────────────────────────┐
  │                     DATA PIPELINE                          │
  │                                                            │
- │  135 PDFs  (data/raw/central/)                             │
+ │  133 PDFs  (data/raw/central/)                             │
  │       │                                                    │
  │       ▼  scripts/smart_extractor.py                        │
- │  65,000+ chunks  (text + metadata per section)  →  JSONL   │
+ │  69,357 chunks  (text + metadata per section)  →  JSONL    │
  │       │                                                    │
  │       ▼  scripts/vectorstore_builder.py                    │
- │  ChromaDB  (data/vectorstore/central/)                     │
+ │  ChromaDB  (data/vectorstore/central/)  cosine distance    │
  │       │  ← Sentence-BERT  all-MiniLM-L6-v2                 │
  │       │                                                    │
  │       ▼  scripts/summarizer.py  (Ollama / Mistral)         │
- │  13,700+ section summaries  →  summaries.jsonl             │
+ │  13,640 section summaries (27 acts)  →  summaries.jsonl    │
  └───────┬────────────────────────────────────────────────────┘
          │
  ┌───────┼────────────────────────────────────────────────────┐
@@ -61,7 +61,7 @@ Legal research in India means navigating dense, cross-referenced Acts across dec
  │  User query (natural language)                             │
  │       │                                                    │
  │       ▼  app/backend/intents.py                            │
- │  Intent classification  (20+ types)                        │
+ │  Intent classification  (10 active intents)                 │
  │       │                                                    │
  │       ▼  app/backend/rag_agent.py                          │
  │  Semantic search → ChromaDB                                │
@@ -85,7 +85,7 @@ Legal research in India means navigating dense, cross-referenced Acts across dec
 
 ---
 
-## Acts Covered (sample — 135 total)
+## Acts Covered (sample — 133 total)
 
 ### Criminal Law
 | Code | Act |
@@ -153,7 +153,7 @@ Legal research in India means navigating dense, cross-referenced Acts across dec
 
 ---
 
-## Supported Query Intents (20+)
+## Supported Query Intents (10 active)
 
 | Example query | Intent |
 |---|---|
@@ -198,8 +198,8 @@ build_vectorstore()
 Or via the scripts pipeline:
 
 ```bash
-python scripts/smart_extractor.py       # PDF → JSONL (65k+ chunks)
-python scripts/vectorstore_builder.py   # JSONL → ChromaDB
+python scripts/smart_extractor.py       # PDF → JSONL (~69k chunks)
+python scripts/vectorstore_builder.py   # JSONL → ChromaDB (cosine distance)
 ```
 
 ### Run the Streamlit demo
@@ -243,13 +243,14 @@ Detected intent: punishment  |  Topic: theft
 
 ## Evaluation
 
-A ground-truth evaluation suite of 21 labelled queries measures retrieval quality:
+A ground-truth evaluation suite of 21 labelled queries measures retrieval quality
+against the canonical 133-act, 69,357-chunk corpus:
 
 ```bash
 python scripts/evaluate.py
 ```
 
-Reports: **Precision@1**, **Precision@3**, **Precision@5**, **Intent Accuracy**, **Mean Rank**, **Avg Latency** — all computed against real retrieved results, not hardcoded values.
+Reports: **Hit@1**, **Hit@3**, **Hit@5**, **Intent Accuracy**, **Mean Rank** (hits only), **Avg Latency** — all computed against real retrieved results, not hardcoded values.
 
 ---
 
@@ -279,7 +280,7 @@ india-legal-ai/
 ├── app/backend/
 │   ├── statutes.py              # PDF chunking + ChromaDB build/load
 │   ├── rag_agent.py             # Semantic search + keyword fallback
-│   ├── intents.py               # Regex intent classifier (20+ types)
+│   ├── intents.py               # Regex intent classifier (10 active intents)
 │   ├── chain_retrieval.py       # Multi-hop pipeline (def→pun→proc→safe)
 │   ├── query_handler.py         # LLM answer generation via Ollama
 │   └── api.py                   # FastAPI app
@@ -297,10 +298,11 @@ india-legal-ai/
 │   ├── summarizer_v2.py         # Updated summariser
 │   ├── create_summarization_dataset_v2.py
 │   ├── validate_summaries.py
-│   ├── evaluate.py              # Retrieval eval (P@k, intent accuracy)
+│   ├── evaluate.py              # Retrieval eval (Hit@k, intent accuracy)
 │   └── run_query.py
 ├── prompts/                     # Prompt templates
 ├── data/
+│   ├── corpus_manifest.csv      # Audited corpus record (133 PDFs, SHA256, metadata)
 │   ├── raw/central/             # Source PDFs  ← not committed (size)
 │   ├── parsed_structured/       # Structured JSON (8 core acts shipped)
 │   ├── parsed_enriched/         # Enriched JSON with keywords
@@ -322,12 +324,12 @@ india-legal-ai/
 3. Run the pipeline:
 
 ```bash
-python scripts/smart_extractor.py       # extract sections + metadata
-python scripts/vectorstore_builder.py   # embed + index into ChromaDB
+python scripts/smart_extractor.py       # extract sections + metadata (~69k chunks)
+python scripts/vectorstore_builder.py   # embed + index into ChromaDB (cosine)
 python scripts/summarizer.py            # (optional) generate summaries
 ```
 
-The pipeline is designed to handle the full 135+ act corpus. The 8 structured JSON files shipped in `data/parsed_structured/` are included as a reference sample.
+The pipeline is designed to handle the full 133-act corpus. The 8 structured JSON files shipped in `data/parsed_structured/` are included as a reference sample.
 
 ---
 
